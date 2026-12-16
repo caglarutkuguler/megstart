@@ -53,17 +53,16 @@ global_settings:
     - blockwishlist
     - ps_brandlist
     - ps_supplierlist
-    # Installed with the theme. Quote Request Pro, Smart Scroll Buttons and Report an
-    # Issue are copied to the modules folder and installed from the module manager:
-    # they and Product FAQ each declare a class of the same name, and PrestaShop
-    # installs a theme's modules in one request.
     to_enable:
     - megthemesettings
     - blogmeg
     - megfaq
+    - priceandorder
     - whatsappmeg
+    - backtotopmeg
     - pricealertmeg
     - socialpower
+    - reportbrokenlink
   hooks:
     modules_to_unhook:
       displayFooter:

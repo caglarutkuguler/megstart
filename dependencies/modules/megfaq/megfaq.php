@@ -139,7 +139,7 @@ class MegFaq extends Module implements WidgetInterface
     {
         $this->name = 'megfaq';
         $this->tab = 'front_office_features';
-        $this->version = '1.4.0';
+        $this->version = '1.4.1';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -204,7 +204,7 @@ class MegFaq extends Module implements WidgetInterface
             }
         }
 
-        return MegVentureReviewNudge::onInstall();
+        return MegFaqReviewNudge::onInstall();
     }
 
     /**
@@ -267,7 +267,7 @@ class MegFaq extends Module implements WidgetInterface
     public function uninstall()
     {
         require_once dirname(__FILE__) . '/classes/MegVentureReviewNudge.php';
-        MegVentureReviewNudge::onUninstall();
+        MegFaqReviewNudge::onUninstall();
 
         foreach (array_keys(self::SETTINGS) as $key) {
             Configuration::deleteByName($key);
@@ -1167,8 +1167,8 @@ class MegFaq extends Module implements WidgetInterface
         // May redirect (review click) — before anything renders on purpose.
         // Concatenated configure URL on purpose: getAdminLink()'s $params
         // argument does not exist on the oldest supported cores.
-        $nudge = MegVentureReviewNudge::handleRequest($this)
-            . MegVentureReviewNudge::render(
+        $nudge = MegFaqReviewNudge::handleRequest($this)
+            . MegFaqReviewNudge::render(
                 $this,
                 $this->context->link->getAdminLink('AdminModules', true) . '&configure=' . $this->name
             );

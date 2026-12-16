@@ -29,7 +29,7 @@ class Priceandorder extends Module
     {
         $this->name = 'priceandorder';
         $this->tab = 'pricing_promotion';
-        $this->version = '2.1.7';
+        $this->version = '2.1.8';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -92,7 +92,7 @@ class Priceandorder extends Module
 
         $this->ensureUploadDirectory();
 
-        return MegVentureReviewNudge::onInstall();
+        return PriceandorderReviewNudge::onInstall();
     }
 
     /**
@@ -152,7 +152,7 @@ class Priceandorder extends Module
     public function uninstall()
     {
         require_once dirname(__FILE__) . '/classes/MegVentureReviewNudge.php';
-        MegVentureReviewNudge::onUninstall();
+        PriceandorderReviewNudge::onUninstall();
 
         $queries = [
             'DROP TABLE IF EXISTS `' . _DB_PREFIX_ . 'priceandorder`',
@@ -597,8 +597,8 @@ class Priceandorder extends Module
         // May redirect (review click) — before anything renders on purpose.
         // Concatenated configure URL on purpose: getAdminLink()'s $params
         // argument does not exist on the oldest supported cores.
-        $nudge = MegVentureReviewNudge::handleRequest($this)
-            . MegVentureReviewNudge::render(
+        $nudge = PriceandorderReviewNudge::handleRequest($this)
+            . PriceandorderReviewNudge::render(
                 $this,
                 $this->context->link->getAdminLink('AdminModules', true) . '&configure=' . $this->name
             );

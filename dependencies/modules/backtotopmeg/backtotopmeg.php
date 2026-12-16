@@ -56,7 +56,7 @@ class Backtotopmeg extends Module
     {
         $this->name = 'backtotopmeg';
         $this->tab = 'administration';
-        $this->version = '2.2.2';
+        $this->version = '2.2.3';
         $this->author = 'MEG Venture';
         $this->need_instance = 0;
         $this->module_key = '94f25f128f4703813f076d5e25ca4ac0';
@@ -105,13 +105,13 @@ class Backtotopmeg extends Module
         && $this->registerHook('backOfficeHeader')
         && $this->registerHook('displayBackOfficeHeader')
         && $this->registerHook('displayHeader')
-        && MegVentureReviewNudge::onInstall();
+        && BacktotopmegReviewNudge::onInstall();
     }
 
     public function uninstall()
     {
         require_once dirname(__FILE__) . '/classes/MegVentureReviewNudge.php';
-        MegVentureReviewNudge::onUninstall();
+        BacktotopmegReviewNudge::onUninstall();
 
         self::cfgDelete('front_enable');
         self::cfgDelete('back_enable');
@@ -172,8 +172,8 @@ class Backtotopmeg extends Module
         // May redirect (review click) — before anything renders on purpose.
         // Concatenated configure URL on purpose: getAdminLink()'s $params
         // argument does not exist on the oldest supported cores.
-        $nudge = MegVentureReviewNudge::handleRequest($this)
-            . MegVentureReviewNudge::render(
+        $nudge = BacktotopmegReviewNudge::handleRequest($this)
+            . BacktotopmegReviewNudge::render(
                 $this,
                 $this->context->link->getAdminLink('AdminModules', true) . '&configure=' . $this->name
             );

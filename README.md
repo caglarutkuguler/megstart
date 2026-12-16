@@ -29,29 +29,24 @@ colour schemes come with it.
 
 ## Modules that come with the theme
 
-All free. Importing the theme copies them to the shop's `modules` folder.
-
-Installed when the theme is turned on:
+All free. Importing the theme copies them to the shop's `modules` folder, and
+turning the theme on installs them.
 
 | Module | Folder | Version | Where it shows |
 | --- | --- | --- | --- |
 | MEG Theme Settings | `megthemesettings` | 1.0.1 | Colour scheme |
 | Blog | `blogmeg` | 1.0.3 | Home page (after posts are written), own pages |
-| Product FAQ and Customer Questions | `megfaq` | 1.4.0 | Product page; home page, once a shared entry is published |
+| Product FAQ and Customer Questions | `megfaq` | 1.4.1 | Product page; home page, once a shared entry is published |
+| Quote Request Pro | `priceandorder` | 2.1.8 | Button on every page |
 | WhatsApp Chat | `whatsappmeg` | 1.0.2 | Every page, after a number is entered |
+| Smart Scroll Buttons | `backtotopmeg` | 2.2.3 | Every page |
 | Price Alert | `pricealertmeg` | 1.0.3 | Product page, customer account |
 | Social Share Buttons | `socialpower` | 3.1.2 | Product page |
+| Report an Issue | `reportbrokenlink` | 4.2.2 | Product page |
 
-Installed by hand, one at a time, in **Modules > Module Manager**:
-
-| Module | Folder | Version | Where it shows |
-| --- | --- | --- | --- |
-| Quote Request Pro | `priceandorder` | 2.1.7 | Button on every page |
-| Smart Scroll Buttons | `backtotopmeg` | 2.2.2 | Every page |
-| Report an Issue | `reportbrokenlink` | 4.2.1 | Product page |
-
-Switching to another theme turns all nine off. Switching back to MEG Start turns
-the first six on again; the other three are turned on in the module manager.
+A shop that already has one of these modules gets its files replaced by the
+version in the theme package. Switching to another theme turns all nine off;
+switching back to MEG Start turns them on again.
 
 ## Installing
 
