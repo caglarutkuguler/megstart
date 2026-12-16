@@ -29,22 +29,35 @@ colour schemes come with it.
 
 ## Modules that come with the theme
 
-All free, in `dependencies/modules`, installed with the theme:
+All free. Importing the theme copies them to the shop's `modules` folder.
+
+Installed when the theme is turned on:
 
 | Module | Folder | Version | Where it shows |
 | --- | --- | --- | --- |
 | MEG Theme Settings | `megthemesettings` | 1.0.1 | Colour scheme |
 | Blog | `blogmeg` | 1.0.3 | Home page (after posts are written), own pages |
 | Product FAQ and Customer Questions | `megfaq` | 1.4.0 | Product page; home page, once a shared entry is published |
-| Quote Request Pro | `priceandorder` | 2.1.7 | Button on every page |
 | WhatsApp Chat | `whatsappmeg` | 1.0.2 | Every page, after a number is entered |
-| Smart Scroll Buttons | `backtotopmeg` | 2.2.2 | Every page |
 | Price Alert | `pricealertmeg` | 1.0.3 | Product page, customer account |
 | Social Share Buttons | `socialpower` | 3.1.2 | Product page |
+
+Installed by hand, one at a time, in **Modules > Module Manager**:
+
+| Module | Folder | Version | Where it shows |
+| --- | --- | --- | --- |
+| Quote Request Pro | `priceandorder` | 2.1.7 | Button on every page |
+| Smart Scroll Buttons | `backtotopmeg` | 2.2.2 | Every page |
 | Report an Issue | `reportbrokenlink` | 4.2.1 | Product page |
 
-Switching to another theme turns these modules off; PrestaShop does this for every
-theme's own modules. They can be turned on again in the module manager.
+Switching to another theme turns all nine off. Switching back to MEG Start turns
+the first six on again; the other three are turned on in the module manager.
+
+## Installing
+
+**Design > Theme & Logo > Add new theme**, choose the zip, then **Use this theme**
+on MEG Start. The zip is about 1.7 MB; a server whose PHP upload limit is 2 MB or
+less needs the limit raised, or the `megstart` folder copied to `themes/` by FTP.
 
 ## Colour schemes
 
