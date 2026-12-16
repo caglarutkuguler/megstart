@@ -1,0 +1,9 @@
+{pam_greeting_txt}
+
+{pam_body_txt}
+
+{pam_button_label}: {pam_button_url}
+
+--
+{shop_name} - {shop_url}
+{pam_footer_txt}

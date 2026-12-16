@@ -1,0 +1,13 @@
+Nuovo commento sul tuo blog
+
+È stato scritto un nuovo commento sull’articolo: {post_title}
+
+Nome: {comment_name}
+E-mail: {comment_email}
+
+Commento:
+{comment_text}
+
+Controllalo nel back office: Blog > Commenti. I commenti compaiono nel negozio una volta pubblicati.
+
+{shop_name}

@@ -1,0 +1,6 @@
+.wamg-admin .wamg-tabs { margin-bottom: 15px; }
+.wamg-admin .wamg-lang { margin-bottom: 4px; max-width: 560px; }
+.wamg-admin .panel-heading-action { float: right; }
+.wamg-admin .wamg-inline { display: inline; }
+.wamg-admin .wamg-avatar { border-radius: 50%; object-fit: cover; }
+.wamg-admin .help-block code { white-space: normal; }

@@ -1,0 +1,306 @@
+/**
+ * @author    MEG Venture <info@megventure.com>
+ * @copyright 2007-2026 MEG Venture & Consulting Ltd.
+ * @license   https://opensource.org/licenses/MIT MIT License
+ *
+ * Layout only. The block, fields, alerts and buttons carry the theme's own
+ * classes (card, form-control, form-check, alert, btn btn-primary), so colours,
+ * borders, fonts and the focus ring come from the theme - Classic, Hummingbird
+ * or a child theme. The dialog follows the theme's body background.
+ * Sizes are in em/px: Classic sets the root font size to 10px.
+ */
+
+/* Sidebar block */
+.po-column {
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.po-column-title {
+    margin: 0 0 12px;
+    font-size: 1.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Shared form (sidebar block and dialog) */
+.po-alert {
+    margin-bottom: 12px;
+}
+
+.po-alert[hidden] {
+    display: none;
+}
+
+.po-intro {
+    margin: 0 0 14px;
+}
+
+.po-group {
+    margin-bottom: 14px;
+}
+
+.po-fields textarea {
+    resize: vertical;
+}
+
+.po-required {
+    color: var(--bs-danger, #dc3545);
+}
+
+.po-required-note {
+    font-size: .875em;
+    opacity: .75;
+    margin: 4px 0 14px;
+}
+
+.po-fieldset {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.po-legend {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: inherit;
+    font-weight: 600;
+    float: none;
+}
+
+.po-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 18px;
+}
+
+.po-submit {
+    width: 100%;
+}
+
+.po-promo {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, .1);
+    text-align: center;
+}
+
+.po-promo img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+/* Honeypot: kept in the layout (not display:none) so automated fillers still find it. */
+.po-hp {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Floating action button (a theme btn btn-primary, made round and fixed) */
+.po-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    left: auto;
+    z-index: 1030;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    /* Defend against grid rules like Bootstrap 5's `.row > * { width:100% }` if the
+       button is ever rendered inside a row (front.js also relocates it to <body>). */
+    width: auto;
+    max-width: none;
+    min-height: 48px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+.po-fab-icon {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+@media (max-width: 480px) {
+    .po-fab-label {
+        display: none;
+    }
+}
+
+/* Dialog */
+.po-modal[hidden] {
+    display: none;
+}
+
+.po-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.po-modal-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, .5);
+}
+
+.po-modal-dialog {
+    position: relative;
+    background: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, inherit);
+    border-radius: var(--bs-border-radius-lg, 6px);
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+    text-align: start;
+}
+
+.po-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+}
+
+.po-modal-header h4 {
+    margin: 0;
+    font-size: 1.15em;
+}
+
+.po-modal-close {
+    min-width: 44px;
+    min-height: 44px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+    opacity: .6;
+}
+
+.po-modal-close:hover,
+.po-modal-close:focus-visible {
+    opacity: 1;
+}
+
+.po-modal-body {
+    padding: 20px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Storefront form: layout only. Colours, borders, fonts and the focus ring
+ * come from the theme's own .form-control / .btn / .form-check rules (Classic,
+ * Hummingbird and their children). The only colour set here is the error
+ * colour, taken from the theme's --bs-danger when it defines one.
+ * Sizes are in em/px, not rem: Classic sets the root font size to 10px.
+ * ------------------------------------------------------------------------- */
+.po-fields label,
+.po-fields .form-control-label,
+.po-fields .form-label {
+    text-align: start;
+}
+
+.po-fields .form-control,
+.po-fields .form-select,
+.po-fields .btn {
+    min-height: 44px;
+}
+
+.po-fields textarea.form-control {
+    min-height: 88px;
+}
+
+.po-fields .po-req {
+    color: var(--bs-danger, #dc3545);
+}
+
+.po-fields .form-check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .5em;
+    min-height: 44px;
+    margin: 0;
+    padding: .5em 0 0;
+}
+
+.po-fields .form-check .form-check-input {
+    position: static;
+    float: none;
+    flex: 0 0 auto;
+    width: 1.25em;
+    height: 1.25em;
+    margin: .1em 0 0;
+    cursor: pointer;
+}
+
+.po-fields .form-check .form-check-label {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.po-fields .form-control[aria-invalid="true"],
+.po-fields .form-select[aria-invalid="true"] {
+    border-color: var(--bs-danger, #dc3545);
+}
+
+.po-error {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-size: .875em;
+    color: var(--bs-danger, #dc3545);
+}
+
+.po-error[hidden] {
+    display: none;
+}
+
+.po-spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.15em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: po-spin .7s linear infinite;
+}
+
+@keyframes po-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .po-spinner {
+        animation-duration: 2s;
+    }
+}

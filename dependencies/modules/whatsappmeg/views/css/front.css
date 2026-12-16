@@ -1,0 +1,508 @@
+/* WhatsApp Chat by MEG Venture - plain CSS, no font, no image. Colours come from CSS variables set per element. */
+.wamg {
+    --wamg-bg: #0b8457;
+    --wamg-fg: #fff;
+    --wamg-size: 56px;
+    --wamg-x: 20px;
+    --wamg-y: 20px;
+    --wamg-z: 998;
+    box-sizing: border-box;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.wamg *,
+.wamg *::before,
+.wamg *::after {
+    box-sizing: border-box;
+}
+
+.wamg[hidden] {
+    display: none !important;
+}
+
+.wamg--pending.wamg--inline {
+    visibility: hidden;
+}
+
+/* Reset what themes put on buttons and links, so the chat looks the same on Luma and Hyva. */
+:where(.wamg) button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: normal;
+    text-shadow: none;
+    text-transform: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.wamg a,
+.wamg a:visited,
+.wamg a:hover,
+.wamg a:active,
+.wamg a:focus {
+    text-decoration: none;
+}
+
+.wamg .wamg__launcher,
+.wamg .wamg__launcher:visited,
+.wamg .wamg__launcher:hover,
+.wamg .wamg__launcher:focus,
+.wamg .wamg__launcher:active,
+.wamg .wamg__btn,
+.wamg .wamg__btn:visited,
+.wamg .wamg__btn:hover,
+.wamg .wamg__btn:focus,
+.wamg .wamg__btn:active {
+    color: var(--wamg-fg);
+}
+
+.wamg :focus-visible {
+    outline: 3px solid #1a73e8;
+    outline-offset: 2px;
+}
+
+/* Theme button styles (Luma styles every button, also on hover) must not reach the launcher. */
+.wamg .wamg__launcher,
+.wamg .wamg__launcher:hover,
+.wamg .wamg__launcher:focus,
+.wamg .wamg__launcher:active {
+    border: 0;
+    background: var(--wamg-bg);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    text-shadow: none;
+}
+
+/* Floating button */
+.wamg--floating {
+    position: fixed;
+    bottom: var(--wamg-y);
+    z-index: var(--wamg-z);
+    display: flex;
+}
+
+.wamg--side-right {
+    right: var(--wamg-x);
+    justify-content: flex-end;
+}
+
+.wamg--side-left {
+    left: var(--wamg-x);
+    justify-content: flex-start;
+}
+
+.wamg__launcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: var(--wamg-size);
+    height: var(--wamg-size);
+    border-radius: calc(var(--wamg-size) / 2);
+    background: var(--wamg-bg);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+}
+
+.wamg .wamg__launcher:hover {
+    transform: scale(1.04);
+}
+
+.wamg__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+}
+
+.wamg--floating .wamg__icon {
+    width: calc(var(--wamg-size) * 0.52);
+    height: calc(var(--wamg-size) * 0.52);
+}
+
+.wamg__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.wamg__handset {
+    fill: var(--wamg-bg);
+}
+
+.wamg__label {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .wamg--label .wamg__launcher {
+        padding: 0 1.2rem 0 0.9rem;
+    }
+
+    .wamg--label .wamg__label {
+        display: inline;
+    }
+}
+
+@media (max-width: 767px) {
+    .wamg--label.wamg--label-mobile .wamg__launcher {
+        padding: 0 1.1rem 0 0.8rem;
+    }
+
+    .wamg--label.wamg--label-mobile .wamg__label {
+        display: inline;
+    }
+
+    .wamg--dev-desktop {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .wamg--dev-mobile {
+        display: none !important;
+    }
+}
+
+/* Offline note: a tooltip on the floating button, a line under the inline button */
+.wamg__note[hidden] {
+    display: none;
+}
+
+.wamg--floating .wamg__note:not([hidden]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.wamg--floating .wamg__launcher:hover + .wamg__note:not([hidden]),
+.wamg--floating .wamg__launcher:focus-visible + .wamg__note:not([hidden]) {
+    bottom: calc(var(--wamg-size) + 10px);
+    width: max-content;
+    max-width: 260px;
+    height: auto;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background: #1c1c1c;
+    clip: auto;
+    color: #fff;
+    font-size: 13px;
+    white-space: normal;
+}
+
+.wamg--side-right .wamg__note {
+    right: 0;
+}
+
+.wamg--side-left .wamg__note {
+    left: 0;
+}
+
+.wamg--inline .wamg__note:not([hidden]) {
+    display: block;
+    margin-top: 0.4rem;
+    color: #595959;
+    font-size: 13px;
+}
+
+/* Inline button (product page, widget) */
+.wamg--inline {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    margin: 1rem 0;
+}
+
+/* Classic prints displayProductActions inside the flex row of the add to cart button, a row that never wraps:
+   on a phone the button was pushed past the screen edge. Let that row wrap (front.js adds the class where
+   :has() is not supported). */
+.product-quantity:has(> .wamg--inline),
+.wamg-host-wrap {
+    flex-wrap: wrap;
+}
+
+.wamg__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    background: var(--wamg-bg);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.wamg .wamg__btn:hover {
+    filter: brightness(1.08);
+}
+
+.wamg--inline .wamg__icon {
+    width: 24px;
+    height: 24px;
+}
+
+.wamg--inline .wamg__label {
+    display: inline;
+}
+
+/* Agent list */
+.wamg__panel {
+    position: absolute;
+    z-index: 2;
+    width: min(340px, calc(100vw - 2 * var(--wamg-x)));
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+    color: #1c1c1c;
+    font-size: 15px;
+}
+
+.wamg__panel[hidden] {
+    display: none;
+}
+
+.wamg--floating .wamg__panel {
+    bottom: calc(var(--wamg-size) + 12px);
+}
+
+.wamg--side-right .wamg__panel {
+    right: 0;
+}
+
+.wamg--side-left .wamg__panel {
+    left: 0;
+}
+
+.wamg--inline .wamg__panel {
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 30;
+    width: min(320px, 92vw);
+}
+
+.wamg__head {
+    position: relative;
+    padding: 1rem 3rem 1rem 1.1rem;
+    background: var(--wamg-bg);
+    color: var(--wamg-fg);
+}
+
+.wamg__title {
+    display: block;
+    font-size: 16px;
+}
+
+.wamg__sub {
+    margin: 0.25rem 0 0;
+    font-size: 13px;
+}
+
+.wamg__close {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--wamg-fg);
+}
+
+.wamg__close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.wamg__offnote {
+    margin: 0;
+    padding: 0.7rem 1.1rem;
+    background: #fff7e0;
+    color: #5c4300;
+    font-size: 13px;
+}
+
+.wamg__offnote[hidden] {
+    display: none;
+}
+
+.wamg__agents {
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+}
+
+.wamg .wamg__agent,
+.wamg .wamg__agent:visited,
+.wamg .wamg__agent:hover,
+.wamg .wamg__agent:focus,
+.wamg .wamg__agent:active {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1.1rem;
+    color: #1c1c1c;
+}
+
+.wamg .wamg__agent[hidden] {
+    display: none;
+}
+
+.wamg .wamg__agent:hover,
+.wamg .wamg__agent:focus {
+    background: #f1f3f2;
+}
+
+.wamg__agent + .wamg__agent {
+    border-top: 1px solid #e6e6e6;
+}
+
+.wamg__avatar {
+    display: inline-flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--wamg-bg);
+    color: var(--wamg-fg);
+    font-weight: 700;
+}
+
+.wamg__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wamg__who {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.wamg__name {
+    font-weight: 600;
+}
+
+.wamg__role {
+    color: #595959;
+    font-size: 13px;
+}
+
+.wamg__status {
+    flex: 0 0 auto;
+    color: #0a6b45;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wamg__agent.is-offline .wamg__status {
+    color: #595959;
+}
+
+.wamg__agent.is-offline .wamg__avatar {
+    filter: grayscale(1);
+}
+
+/* Greeting bubble */
+.wamg__bubble {
+    position: absolute;
+    bottom: calc(var(--wamg-size) + 12px);
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 2 * var(--wamg-x)));
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    color: #1c1c1c;
+    font-size: 14px;
+}
+
+.wamg__bubble[hidden] {
+    display: none;
+}
+
+.wamg--side-right .wamg__bubble {
+    right: 0;
+}
+
+.wamg--side-left .wamg__bubble {
+    left: 0;
+}
+
+.wamg .wamg__bubbletext {
+    padding: 0.75rem 0.5rem 0.75rem 0.9rem;
+    text-align: left;
+}
+
+.wamg .wamg__bubbleclose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0.2rem 0.2rem 0 0;
+    border-radius: 50%;
+    color: #595959;
+}
+
+.wamg .wamg__bubbleclose:hover {
+    background: #eee;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .wamg__panel:not([hidden]),
+    .wamg__bubble:not([hidden]) {
+        animation: wamg-in 0.16s ease-out;
+    }
+}
+
+@keyframes wamg-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wamg__launcher {
+        transition: none;
+    }
+
+    .wamg .wamg__launcher:hover {
+        transform: none;
+    }
+}
+
+@media print {
+    .wamg--floating {
+        display: none;
+    }
+}

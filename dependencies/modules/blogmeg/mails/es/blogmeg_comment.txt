@@ -1,0 +1,13 @@
+Nuevo comentario en tu blog
+
+Se ha publicado un nuevo comentario en la entrada: {post_title}
+
+Nombre: {comment_name}
+Correo electrónico: {comment_email}
+
+Comentario:
+{comment_text}
+
+Revísalo en tu back office: Blog > Comentarios. Los comentarios se muestran en la tienda una vez publicados.
+
+{shop_name}

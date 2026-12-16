@@ -1,0 +1,13 @@
+New comment on your blog
+
+A new comment was posted on the post: {post_title}
+
+Name: {comment_name}
+E-mail: {comment_email}
+
+Comment:
+{comment_text}
+
+Review it in your back office: Blog > Comments. Comments are shown on the shop once published.
+
+{shop_name}

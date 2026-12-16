@@ -1,0 +1,13 @@
+Neuer Kommentar in Ihrem Blog
+
+Zu folgendem Beitrag wurde ein neuer Kommentar geschrieben: {post_title}
+
+Name: {comment_name}
+E-Mail: {comment_email}
+
+Kommentar:
+{comment_text}
+
+Prüfen Sie ihn im Back-Office: Blog > Kommentare. Kommentare erscheinen im Shop, sobald sie veröffentlicht sind.
+
+{shop_name}

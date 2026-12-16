@@ -1,0 +1,13 @@
+Blogunuzda yeni yorum
+
+Şu yazıya yeni bir yorum yazıldı: {post_title}
+
+Ad: {comment_name}
+E-posta: {comment_email}
+
+Yorum:
+{comment_text}
+
+Yönetim panelinizde inceleyin: Blog > Yorumlar. Yorumlar yayımlandıktan sonra mağazada görünür.
+
+{shop_name}

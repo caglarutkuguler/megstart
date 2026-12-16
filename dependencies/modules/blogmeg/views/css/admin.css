@@ -1,0 +1,17 @@
+/**
+ * @author    MEG Venture <info@megventure.com>
+ * @copyright 2007-2026 MEG Venture
+ * @license   Proprietary - All rights reserved to MEG Venture
+ */
+.blogmeg-picker-box { max-width: 640px; }
+.blogmeg-picker-results { margin: .25rem 0; padding: 0; max-height: 220px; overflow-y: auto; }
+.blogmeg-picker-results li { padding: .2rem .4rem; }
+.blogmeg-picker-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.blogmeg-chip-admin { display: inline-flex; align-items: center; gap: .2rem; padding: .1rem .2rem .1rem .6rem; background: #eef3f8; border: 1px solid #d3dde8; border-radius: 999px; font-size: 12px; }
+.blogmeg-chip-admin .btn { padding: 0 .4rem; line-height: 1.2; }
+select.blogmeg-multi { min-height: 140px; }
+.blogmeg-nav { margin-bottom: 15px; }
+.blogmeg-nav .blogmeg-nav__links { margin-top: 8px; color: #6c868e; }
+.blogmeg-nav .blogmeg-nav__links a { margin-right: 12px; }
+.blogmeg-diag td.blogmeg-diag__status { width: 110px; }
+.blogmeg-diag .blogmeg-diag__detail { word-break: break-word; }

@@ -1,0 +1,333 @@
+/**
+ * MEG Start - child theme of Hummingbird.
+ * @author    MEG Venture <info@megventure.com>
+ * @copyright 2007-2026 MEG Venture & Consulting Ltd.
+ * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License 3.0
+ *
+ * Everything sits in one cascade layer declared after Hummingbird's, so it
+ * wins over the parent theme and still loses to module styles, which are
+ * unlayered. Colours come from MEG Theme Settings (--meg-*); the values after
+ * the comma are the "market" scheme, used when that module is not installed.
+ */
+@layer megstart {
+  @font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree-var.woff2") format("woff2");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --ms-ink: var(--meg-ink, #1e2a2f);
+    --ms-primary: var(--meg-primary, #0b6e5b);
+    --ms-pop: var(--meg-pop, #ffc53d);
+    --ms-tint: var(--meg-tint, #e7f1ee);
+    --ms-ink-rgb: var(--meg-ink-rgb, 30, 42, 47);
+    --ms-primary-rgb: var(--meg-primary-rgb, 11, 110, 91);
+    --ms-tint-rgb: var(--meg-tint-rgb, 231, 241, 238);
+    --ms-radius: 10px;
+    --bs-primary: var(--ms-primary);
+    --bs-primary-rgb: var(--ms-primary-rgb);
+    --bs-link-color: var(--ms-ink);
+    --bs-link-color-rgb: var(--ms-ink-rgb);
+    --bs-link-hover-color: var(--ms-primary);
+    --bs-link-hover-color-rgb: var(--ms-primary-rgb);
+    --bs-primary-text-emphasis: var(--ms-primary);
+    --bs-primary-bg-subtle: var(--ms-tint);
+    --bs-primary-border-subtle: var(--ms-primary);
+    --bs-focus-ring-color: rgba(var(--ms-primary-rgb), 0.35);
+    --bs-body-font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-body-color: var(--ms-ink);
+    --bs-heading-color: var(--ms-ink);
+    --bs-border-radius: var(--ms-radius);
+    --bs-border-color: color-mix(in srgb, var(--ms-ink) 22%, #fff);
+  }
+
+  body {
+    font-family: var(--bs-body-font-family);
+    color: var(--ms-ink);
+  }
+
+  a:not(.btn) {
+    color: var(--ms-ink);
+  }
+
+  a:not(.btn):hover {
+    color: var(--ms-primary);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ms-ink);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .h1,
+  .h2,
+  .h3,
+  .section-title {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  /* Buttons */
+  .btn {
+    --bs-btn-border-radius: var(--ms-radius);
+    --bs-btn-font-weight: 700;
+  }
+
+  .btn-primary {
+    --bs-btn-bg: var(--ms-primary);
+    --bs-btn-border-color: var(--ms-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--ms-primary) 85%, #000);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--ms-primary) 85%, #000);
+    --bs-btn-active-bg: color-mix(in srgb, var(--ms-primary) 75%, #000);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--ms-primary) 75%, #000);
+    --bs-btn-disabled-bg: var(--ms-primary);
+    --bs-btn-disabled-border-color: var(--ms-primary);
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: var(--ms-ink);
+    --bs-btn-border-color: var(--ms-ink);
+    --bs-btn-border-width: 2px;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--ms-ink);
+    --bs-btn-hover-border-color: var(--ms-ink);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--ms-ink);
+    --bs-btn-active-border-color: var(--ms-ink);
+  }
+
+  /* Header: dark utility strip, then the logo row closed by a shelf line */
+  .header-top {
+    background: var(--ms-ink);
+    border-bottom: 0;
+    color: #fff;
+  }
+
+  .header-top a:not(.btn),
+  .header-top a:not(.btn):hover,
+  .header-top .header-block__action-btn,
+  .header-top .header-block__title {
+    color: #fff;
+  }
+
+  .header-block__badge {
+    background: var(--ms-pop);
+    color: var(--ms-ink);
+  }
+
+  .header-bottom {
+    border-bottom: 2px solid var(--ms-ink);
+  }
+
+  .ps-mainmenu__tree-link {
+    color: var(--ms-ink);
+    font-weight: 600;
+  }
+
+  .ps-searchbar__form .form-control,
+  .ps-searchbar__form .input-group {
+    border-color: var(--ms-ink);
+  }
+
+  /* Home: the custom text block is the opening band */
+  .page-content--home .ps-customtext {
+    background: var(--ms-tint);
+    margin-block-end: 3rem;
+    padding-block: 3.5rem;
+  }
+
+  .page-content--home .ps-customtext h2 {
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    line-height: 0.98;
+    margin-block-end: 1.25rem;
+    max-width: 14ch;
+  }
+
+  .page-content--home .ps-customtext p {
+    font-size: 1.125rem;
+    max-width: 46ch;
+  }
+
+  .section-title {
+    font-size: 2.25rem;
+  }
+
+  /* Home: featured products continue the opening band as one shelf. The
+     cards lose their buttons here; each is a link to its product. */
+  .page-content--home .ps-customtext:has(+ .ps-featuredproducts) {
+    margin-block-end: 0;
+    padding-block-end: 1rem;
+  }
+
+  .page-content--home .ps-featuredproducts {
+    background: var(--ms-tint);
+    margin-block-end: 3.5rem;
+    padding-block: 1rem 3rem;
+  }
+
+  /* The parent lays the home page out as a grid with a 2.5rem gap. */
+  .page-content--home .ps-customtext + .ps-featuredproducts {
+    margin-block-start: -2.5rem;
+  }
+
+  .page-content--home .ps-featuredproducts .section-title {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .page-content--home .ps-featuredproducts .products {
+    gap: 2rem 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    .page-content--home .ps-featuredproducts .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .page-content--home .ps-featuredproducts .products {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .page-content--home .ps-featuredproducts .product-miniature__inner,
+  .page-content--home .ps-featuredproducts .product-miniature__image-container {
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .page-content--home .ps-featuredproducts .product-miniature__image-container {
+    padding-inline: 0.75rem;
+  }
+
+  .page-content--home .ps-featuredproducts .product-miniature__bottom {
+    padding: 0.75rem 0.5rem 0;
+    text-align: center;
+  }
+
+  .page-content--home .ps-featuredproducts .product-miniature__prices {
+    justify-content: center;
+  }
+
+  .page-content--home .ps-featuredproducts .product-miniature__price {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .page-content--home .ps-featuredproducts .product-miniature__actions,
+  .page-content--home .ps-featuredproducts .product-miniature__variants,
+  .page-content--home .ps-featuredproducts .product-miniature__regular-price,
+  .page-content--home .ps-featuredproducts .product-list-review,
+  .page-content--home .ps-featuredproducts .product-flags,
+  .page-content--home .ps-featuredproducts .product-miniature__quickview-button,
+  .page-content--home .ps-featuredproducts .product-miniature__quickview-touch {
+    display: none;
+  }
+
+  /* Product card: the picture stands on a shelf line */
+  .product-miniature__image-container {
+    background: var(--ms-tint);
+    border-bottom: 6px solid var(--ms-ink);
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+  }
+
+  .product-miniature__image {
+    mix-blend-mode: multiply;
+  }
+
+  .product-miniature__title {
+    color: var(--ms-ink);
+    font-weight: 700;
+  }
+
+  .product-miniature__price {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  /* Flags: Hummingbird colours them from --bs-primary-rgb with !important,
+     so the colour is changed at its source. */
+  .product-flags {
+    --bs-primary: var(--ms-ink);
+    --bs-primary-rgb: var(--ms-ink-rgb);
+  }
+
+  .product-flags .badge {
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  /* Product page: the gallery stands on the same shelf line */
+  .page-product .product__images .carousel {
+    border-bottom: 8px solid var(--ms-ink);
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+  }
+
+  .product__thumbnail.active .product__thumbnail-image {
+    outline-color: var(--ms-ink);
+  }
+
+  .accordion {
+    --bs-accordion-active-color: var(--ms-ink);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(var(--ms-primary-rgb), 0.35);
+  }
+
+  /* Listing */
+  .pagination {
+    --bs-pagination-color: var(--ms-ink);
+    --bs-pagination-hover-color: var(--ms-ink);
+    --bs-pagination-hover-bg: var(--ms-tint);
+    --bs-pagination-active-bg: var(--ms-ink);
+    --bs-pagination-active-border-color: var(--ms-ink);
+    --bs-pagination-border-color: var(--ms-ink);
+    --bs-pagination-focus-color: var(--ms-ink);
+  }
+
+  /* Newsletter band and footer */
+  /* The band's colour is a Bootstrap utility with !important; its variable
+     is the only way in. */
+  .ps-emailsubscription {
+    --bs-tertiary-bg-rgb: var(--ms-primary-rgb);
+    --bs-secondary-color: rgba(255, 255, 255, 0.92);
+    color: #fff;
+  }
+
+  .ps-emailsubscription .text-body-secondary {
+    color: #fff;
+  }
+
+  .ps-emailsubscription .btn-primary {
+    --bs-btn-color: var(--ms-ink);
+    --bs-btn-bg: var(--ms-pop);
+    --bs-btn-border-color: var(--ms-pop);
+    --bs-btn-hover-color: var(--ms-ink);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--ms-pop) 85%, #000);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--ms-pop) 85%, #000);
+  }
+
+  .footer__main {
+    background: #fff;
+    border-top: 6px solid var(--ms-ink);
+    color: var(--ms-ink);
+  }
+
+  .footer__main a:not(.btn),
+  .footer__main .footer-block__title,
+  .footer__main p {
+    color: var(--ms-ink);
+  }
+}

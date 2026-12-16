@@ -1,0 +1,13 @@
+Nowy komentarz na Twoim blogu
+
+Pod wpisem pojawił się nowy komentarz: {post_title}
+
+Imię: {comment_name}
+E-mail: {comment_email}
+
+Komentarz:
+{comment_text}
+
+Sprawdź go w panelu administracyjnym: Blog > Komentarze. Komentarze pojawiają się w sklepie po opublikowaniu.
+
+{shop_name}

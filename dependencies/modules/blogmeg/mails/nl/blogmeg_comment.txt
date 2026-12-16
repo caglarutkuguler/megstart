@@ -1,0 +1,13 @@
+Nieuwe reactie op je blog
+
+Er is een nieuwe reactie geplaatst bij het bericht: {post_title}
+
+Naam: {comment_name}
+E-mail: {comment_email}
+
+Reactie:
+{comment_text}
+
+Bekijk hem in je back-office: Blog > Reacties. Reacties verschijnen in de winkel zodra ze gepubliceerd zijn.
+
+{shop_name}

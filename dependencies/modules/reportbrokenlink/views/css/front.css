@@ -1,0 +1,286 @@
+/**
+ * 2019-2026 MEG Venture
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the MIT License
+ * that is bundled with this package in the file LICENSE.
+ * It is also available through the world-wide-web at this URL:
+ * https://opensource.org/licenses/MIT
+ *
+ *  @author    MEG Venture
+ *  @copyright 2019-2026 MEG Venture & Consulting Ltd.
+ *  @license   https://opensource.org/licenses/MIT MIT License
+ */
+
+
+/**
+ * Layout only. The trigger, fields and buttons carry the theme's own classes
+ * (btn btn-secondary / btn btn-primary, form-control, form-select, form-text,
+ * alert alert-danger), so colours, borders, fonts and the focus ring come from the
+ * theme - Classic, Hummingbird or a child theme. The dialog surface follows the
+ * theme's body background (--bs-body-bg on Bootstrap 5 themes, white otherwise) and
+ * the error colour the theme's --bs-danger.
+ *
+ * front.js moves the dialog to <body> (it would otherwise sit inside the theme's
+ * add-to-cart <form>), so every rule here is namespaced under .rbl- and does not
+ * rely on .rbl-wrapper. Sizes are in em/px: Classic sets the root font size to 10px.
+ */
+
+.rbl-wrapper {
+    margin: 10px 0;
+}
+
+/* Trigger button */
+.rbl-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.rbl-open__icon {
+    flex: 0 0 auto;
+}
+
+/* Dialog */
+.rbl-modal[hidden] {
+    display: none;
+}
+
+.rbl-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.rbl-modal__backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.rbl-modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, inherit);
+    border-radius: var(--bs-border-radius-lg, 4px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    animation: rbl-pop 0.15s ease-out;
+    text-align: start;
+}
+
+@keyframes rbl-pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rbl-modal__dialog { animation: none; }
+    .rbl-spinner { animation-duration: 2s; }
+}
+
+.rbl-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 12px 12px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.rbl-modal__title {
+    margin: 0;
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.rbl-modal__close {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    opacity: .6;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.rbl-modal__close:hover,
+.rbl-modal__close:focus-visible {
+    opacity: 1;
+}
+
+.rbl-modal__body {
+    padding: 20px;
+}
+
+.rbl-modal__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* Form */
+.rbl-intro {
+    margin: 0 0 16px;
+}
+
+.rbl-field {
+    margin-bottom: 14px;
+}
+
+/* Classic sets `label { text-align: right }` on every label in the shop. */
+.rbl-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-align: start;
+}
+
+.rbl-optional {
+    font-weight: 400;
+    opacity: .75;
+}
+
+.rbl-help {
+    display: block;
+    margin-top: 4px;
+    font-size: .875em;
+}
+
+.rbl-required {
+    color: var(--bs-danger, #dc3545);
+}
+
+.rbl-modal .form-control,
+.rbl-modal .form-select,
+.rbl-modal .btn {
+    min-height: 44px;
+}
+
+.rbl-textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.rbl-input--invalid {
+    border-color: var(--bs-danger, #dc3545);
+}
+
+.rbl-counter {
+    display: block;
+    margin-top: 4px;
+    font-size: .875em;
+    opacity: .75;
+    text-align: end;
+}
+
+.rbl-counter--limit {
+    color: var(--bs-danger, #dc3545);
+    opacity: 1;
+}
+
+.rbl-field__error {
+    display: none;
+    margin-top: 4px;
+    font-size: .875em;
+    color: var(--bs-danger, #dc3545);
+}
+
+.rbl-field__error--visible {
+    display: block;
+}
+
+.rbl-alert[hidden] {
+    display: none;
+}
+
+.rbl-gdpr {
+    margin-bottom: 14px;
+}
+
+/* The honeypot must be unreachable for people but still present for bots, so it is moved out
+   of view rather than display:none - some bots skip fields that are explicitly not displayed. */
+.rbl-hp {
+    position: absolute !important;
+    left: -9999px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+/* Buttons */
+.rbl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rbl-spinner {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: rbl-spin 0.6s linear infinite;
+}
+
+.rbl-spinner[hidden] {
+    display: none;
+}
+
+@keyframes rbl-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Success panel */
+.rbl-success {
+    padding: 32px 20px;
+    text-align: center;
+}
+
+.rbl-success[hidden] {
+    display: none;
+}
+
+.rbl-success__icon {
+    color: var(--bs-success, #4caf50);
+}
+
+.rbl-success__text {
+    margin: 12px 0 20px;
+}
+
+@media (max-width: 480px) {
+    .rbl-modal {
+        padding: 0;
+    }
+
+    .rbl-modal__dialog {
+        max-width: none;
+        max-height: 100vh;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+}

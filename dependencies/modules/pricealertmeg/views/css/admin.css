@@ -1,0 +1,25 @@
+.pameg-nav { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid #ddd; }
+.pameg-nav a { display: block; padding: 0.5rem 1rem; border: 1px solid transparent; border-radius: 0.25rem 0.25rem 0 0; color: #555; text-decoration: none; }
+.pameg-nav li.is-active a { background: #fff; border-color: #ddd #ddd #fff; margin-bottom: -1px; color: #000; font-weight: 600; }
+.pameg-body { padding: 0.25rem 0 0.75rem; }
+.pameg-stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
+.pameg-stat { min-width: 9rem; padding: 0.8rem 1rem; border: 1px solid #ddd; border-radius: 0.3rem; background: #fafafa; }
+.pameg-stat strong { display: block; font-size: 1.8rem; line-height: 1.2; }
+.pameg-stat span { color: #666; }
+.pameg-filter { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem; }
+.pameg-filter label, .pameg-inline label { display: flex; flex-direction: column; font-weight: 600; font-size: 0.85rem; }
+.pameg-inline { margin: 0.75rem 0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.pameg-form { max-width: 34rem; }
+.pameg-row { margin-bottom: 0.8rem; }
+.pameg-row label { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+.pameg-check { margin-bottom: 0.5rem; }
+.pameg-check label { font-weight: normal; }
+.pameg-table td, .pameg-table th { vertical-align: middle; }
+.pameg-badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.6rem; font-size: 0.8rem; background: #eee; }
+.pameg-badge.is-ok, .pameg-badge.is-s1 { background: #d9f2e1; color: #14532d; }
+.pameg-badge.is-warn, .pameg-badge.is-s0 { background: #fdf0c9; color: #7a5b00; }
+.pameg-badge.is-fail { background: #f8d4d4; color: #7f1d1d; }
+.pameg-badge.is-s2 { background: #dbe8fb; color: #1e3a8a; }
+.pameg-code { display: block; padding: 0.6rem 0.8rem; background: #f4f4f4; border: 1px solid #ddd; word-break: break-all; white-space: pre-wrap; }
+.pameg-pages a, .pameg-pages strong { margin-right: 0.5rem; }
+.pameg-note { margin-top: 1rem; }
