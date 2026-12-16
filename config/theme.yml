@@ -1,8 +1,8 @@
-# MEG Start - child theme of Hummingbird. Layouts, image types and hook
-# positions are the parent's; the home page drops the image slider and the
-# banner, shows six featured products as the opening shelf, and ends with the
-# blog. MEG Theme Settings and the free MEG modules come with the theme.
-parent: hummingbird
+# MEG Start, Classic edition - child theme of Classic for PrestaShop 1.7 and 8.
+# Layouts and image types are Classic's. Only the home page hook is set, and only
+# with modules that exist in both versions: PrestaShop must find every module
+# named here on disk, and ps_newproducts and ps_bestsellers are not part of 1.7.
+parent: classic
 name: megstart
 display_name: MEG Start
 version: 1.0.0
@@ -12,9 +12,8 @@ author:
   url: https://megventure.com
 meta:
   compatibility:
-    from: 9.1.0
+    from: 1.7.0.0
     to: null
-    framework: bootstrap-v5.3.3
   available_layouts:
     layout-full-width:
       name: Full Width
@@ -41,19 +40,9 @@ global_settings:
   configuration:
     PS_IMAGE_QUALITY: png
     HOME_FEATURED_NBR: 6
-    NEW_PRODUCTS_NBR: 4
-    BLOCKSPECIALS_SPECIALS_NBR: 4
-    PS_BLOCK_BESTSELLERS_TO_DISPLAY: 4
-    PRODUCTS_VIEWED_NBR: 4
-    CATEGORYPRODUCTS_DISPLAY_PRODUCTS: 4
-    PSR_ICON_COLOR: '#0b69f6'
-    PSR_TEXT_COLOR: '#212529'
   modules:
-    to_disable:
-    - blockwishlist
-    - ps_brandlist
-    - ps_supplierlist
     to_enable:
+    - ps_linklist
     - megthemesettings
     - blogmeg
     - megfaq
@@ -64,97 +53,12 @@ global_settings:
     - socialpower
     - reportbrokenlink
   hooks:
-    modules_to_unhook:
-      displayFooter:
-      - ps_socialfollow
-      displaySearch:
-      - ps_searchbar
-      displayHome:
-      - ps_imageslider
-      - ps_banner
     modules_to_hook:
-      displayAfterBodyOpeningTag:
-      - blockreassurance
-      - null
-      displayNav1:
-      - ps_contactinfo
-      - null
-      displayNav2:
-      - ps_languageselector
-      - ps_currencyselector
-      - ps_customersignin
-      - ps_shoppingcart
-      - null
-      displayNavFullWidth:
-      - blockreassurance
-      - null
-      displayTop:
-      - ps_mainmenu
-      - ps_searchbar
-      - null
       displayHome:
       - ps_customtext
       - ps_featuredproducts
-      - ps_newproducts
-      - ps_bestsellers
       - megfaq
       - blogmeg
-      displayFooterBefore:
-      - ps_socialfollow
-      - ps_emailsubscription
-      - blockreassurance
-      - null
-      displayFooter:
-      - ps_linklist
-      - ps_customeraccountlinks
-      - ps_contactinfo
-      - null
-      displayFooterAfter:
-      - blockreassurance
-      - null
-      displayLeftColumn:
-      - ps_categorytree
-      - ps_facetedsearch
-      - null
-      displayContactLeftColumn:
-      - ps_contactinfo
-      - null
-      displayContactRightColumn:
-      - ps_contactinfo
-      - null
-      displayContactContent:
-      - contactform
-      - null
-      displayProductAdditionalInfo:
-      - ps_sharebuttons
-      - productcomments
-      - ps_emailalerts
-      - ps_viewedproduct
-      - null
-      displayProductListReviews:
-      - productcomments
-      - null
-      displayFooterProduct:
-      - productcomments
-      - ps_categoryproducts
-      - ps_viewedproduct
-      - null
-      displayCrossSellingShoppingCart:
-      - ps_featuredproducts
-      - null
-      displayOrderConfirmation2:
-      - ps_featuredproducts
-      - null
-      displayReassurance:
-      - blockreassurance
-      - null
-      displayCustomerAccount:
-      - ps_emailalerts
-      - psgdpr
-      - null
-      displayGDPRConsent:
-      - psgdpr
-      - null
   image_types:
     cart_default:
       width: 125
@@ -176,6 +80,11 @@ global_settings:
       - products
       - manufacturers
       - suppliers
+    home_default:
+      width: 250
+      height: 250
+      scope:
+      - products
     large_default:
       width: 800
       height: 800
@@ -183,76 +92,17 @@ global_settings:
       - products
       - manufacturers
       - suppliers
-    home_default:
-      width: 250
-      height: 250
-      scope:
-      - products
     category_default:
-      width: 180
+      width: 141
       height: 180
       scope:
       - categories
     stores_default:
-      width: 287
-      height: 160
+      width: 170
+      height: 115
       scope:
       - stores
-    default_xs:
-      width: 160
-      height: 160
-      scope:
-      - products
-      - manufacturers
-      - suppliers
-      - categories
-    default_sm:
-      width: 216
-      height: 216
-      scope:
-      - categories
-      - products
-    default_md:
-      width: 261
-      height: 261
-      scope:
-      - manufacturers
-      - suppliers
-      - products
-      - categories
-    default_lg:
-      width: 336
-      height: 336
-      scope:
-      - categories
-      - products
-    default_xl:
-      width: 400
-      height: 400
-      scope:
-      - products
-    product_main:
-      width: 720
-      height: 720
-      scope:
-      - products
-    category_cover:
-      width: 1000
-      height: 200
-      scope:
-      - categories
-    product_main_2x:
-      width: 1440
-      height: 1440
-      scope:
-      - products
-    category_cover_2x:
-      width: 2000
-      height: 400
-      scope:
-      - categories
 theme_settings:
-  rtl_generation: false
   default_layout: layout-full-width
   layouts:
     category: layout-left-column
@@ -260,8 +110,6 @@ theme_settings:
     new-products: layout-left-column
     prices-drop: layout-left-column
     contact: layout-left-column
-    manufacturer: layout-left-column
-    supplier: layout-left-column
 dependencies:
   modules:
   - megthemesettings

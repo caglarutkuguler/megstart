@@ -1,67 +1,65 @@
-# MEG Start
+# MEG Start, Classic edition
 
 **Version:** 1.0.0
 
-Version 1.0.0 · PrestaShop 9.1 · child theme of Hummingbird
+Version 1.0.0 · PrestaShop 1.7 and 8 · child theme of Classic
 
-A free, general-purpose storefront theme from [megventure.com](https://megventure.com).
-It restyles Hummingbird, the theme that ships with PrestaShop 9.1: products stand
-on a shelf line, the header and footer are drawn in one ink colour, and three
-colour schemes come with it.
+A free, general-purpose storefront theme from [megventure.com](https://megventure.com)
+for shops that run PrestaShop 1.7 or 8. It restyles Classic, the theme those
+versions ship with. For PrestaShop 9.1 use the Hummingbird edition on the `main`
+branch.
 
 ## Requirements
 
-- PrestaShop 9.1 with the Hummingbird theme present in `themes/hummingbird`
-  (it ships with PrestaShop 9.1).
+- PrestaShop 1.7 or 8 with the Classic theme present in `themes/classic`.
+- Tested on PrestaShop 1.7.8.11 (PHP 7.4) and 8.2.0 (PHP 8.3).
 
 ## What it changes
 
-- One stylesheet, `assets/css/megstart.css`, in its own cascade layer. PrestaShop
-  merges it into the theme's single cached stylesheet, so the page loads no extra
-  CSS file. Module styles still win over it.
+- One stylesheet, `assets/css/megstart.css`, loaded after Classic's. Its first part
+  repeats every Classic rule that uses Classic's accent colour with the scheme
+  colour instead; the rest draws the ink header strip, the shelf line under
+  product pictures and the opening band of the home page.
 - One font, Figtree (variable, 28 KB, served from the theme folder, SIL Open Font
   License in `assets/fonts/OFL.txt`). No request to a font service.
 - No template is overridden and no JavaScript is added.
-- Home page: the image slider and the banner are taken off the home hook. The
-  Custom text block is the opening band and six featured products stand under it
-  on one shelf, as links without buttons. New products, best sellers, questions
-  and answers and the blog follow.
+- Home page: your custom text opens the page and six featured products stand
+  under it on one shelf, followed by questions and answers and the blog.
+
+## What turning the theme on does to the home page
+
+The home page hook is set to Custom text, Featured products, Product FAQ and Blog.
+Every other module leaves the home page: the image slider and the banner, and on
+PrestaShop 8 also New products, Best sellers and Specials. They can be put back
+under **Design > Positions**. No other hook is changed.
 
 ## Modules that come with the theme
 
 All free. Importing the theme copies them to the shop's `modules` folder, and
 turning the theme on installs them.
 
-| Module | Folder | Version | Where it shows |
-| --- | --- | --- | --- |
-| MEG Theme Settings | `megthemesettings` | 1.0.1 | Colour scheme |
-| Blog | `blogmeg` | 1.0.3 | Home page (after posts are written), own pages |
-| Product FAQ and Customer Questions | `megfaq` | 1.4.1 | Product page; home page, once a shared entry is published |
-| Quote Request Pro | `priceandorder` | 2.1.8 | Button on every page |
-| WhatsApp Chat | `whatsappmeg` | 1.0.2 | Every page, after a number is entered |
-| Smart Scroll Buttons | `backtotopmeg` | 2.2.3 | Every page |
-| Price Alert | `pricealertmeg` | 1.0.3 | Product page, customer account |
-| Social Share Buttons | `socialpower` | 3.1.2 | Product page |
-| Report an Issue | `reportbrokenlink` | 4.2.2 | Product page |
+| Module | Folder | Version |
+| --- | --- | --- |
+| MEG Theme Settings | `megthemesettings` | 1.0.1 |
+| Blog | `blogmeg` | 1.0.3 |
+| Product FAQ and Customer Questions | `megfaq` | 1.4.1 |
+| Quote Request Pro | `priceandorder` | 2.1.8 |
+| WhatsApp Chat | `whatsappmeg` | 1.0.2 |
+| Smart Scroll Buttons | `backtotopmeg` | 2.2.3 |
+| Price Alert | `pricealertmeg` | 1.0.3 |
+| Social Share Buttons | `socialpower` | 3.1.2 |
+| Report an Issue | `reportbrokenlink` | 4.2.2 |
 
 A shop that already has one of these modules gets its files replaced by the
-version in the theme package. Switching to another theme turns all nine off;
-switching back to MEG Start turns them on again.
+version in the theme package.
+
+## Colour schemes
+
+Market, harbour and violet. Choose one in **MEG Theme Settings**. Without that
+module the theme uses the market scheme.
 
 ## Installing
 
 **Design > Theme & Logo > Add new theme**, choose the zip, then **Use this theme**
-on MEG Start. The zip is about 1.7 MB; a server whose PHP upload limit is 2 MB or
+on MEG Start. The zip is about 1.5 MB; a server whose PHP upload limit is 2 MB or
 less needs the limit raised, or the `megstart` folder copied to `themes/` by FTP.
-
-## Colour schemes
-
-Market, harbour and violet. Choose one in **MEG Theme Settings**, which comes with
-the theme (`dependencies/modules/megthemesettings`). Without that module the theme
-uses the market scheme.
-
-## Not in this version
-
-- PrestaShop 1.7 and 8 (they have no Hummingbird; a Classic-based edition is planned).
-- A quote form as a home page section: Quote Request Pro shows as a button on
-  every page.
