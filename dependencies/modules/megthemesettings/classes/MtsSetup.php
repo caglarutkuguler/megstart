@@ -19,7 +19,7 @@ if (!defined('_PS_VERSION_')) {
 class MtsSetup
 {
     /** Home page blocks the merchant can switch on and off, in the order they lead the page. */
-    const HOME_LEAD = 'ps_customtext,ps_featuredproducts,ps_newproducts,ps_bestsellers,ps_specials';
+    const HOME_LEAD = 'flexslider,ps_customtext,ps_featuredproducts,ps_newproducts,ps_bestsellers,ps_specials';
     const HOME_OPTIONAL = 'ps_newproducts,ps_bestsellers,ps_specials';
 
     /** @var Module */
@@ -533,6 +533,87 @@ class MtsSetup
         Tools::clearCache();
 
         return array_values(array_unique($errors));
+    }
+
+    /**
+     * Makes the theme's own picture the first Hero Slider slide of this shop.
+     * Does nothing when the shop already has a slide, or the theme ships no
+     * picture. Only files inside the shop are read and written.
+     *
+     * @param string $theme theme folder name
+     * @param array $texts title, caption, button
+     *
+     * @return bool whether a slide was added
+     */
+    public function seedHero($theme, array $texts)
+    {
+        if (!$this->isOn('flexslider') || !Validate::isDirName($theme)) {
+            return false;
+        }
+        foreach (['FlexSliderImage', 'FlexSliderSlide'] as $class) {
+            $file = _PS_MODULE_DIR_ . 'flexslider/classes/' . $class . '.php';
+            if (!class_exists($class, false) && is_file($file)) {
+                require_once $file;
+            }
+        }
+        if (!class_exists('FlexSliderImage', false) || !class_exists('FlexSliderSlide', false)
+            || !method_exists('FlexSliderImage', 'getBaseDir') || !method_exists('FlexSliderImage', 'isSafeName')) {
+            return false;
+        }
+        $idShop = (int) $this->context->shop->id;
+        $has = (int) Db::getInstance()->getValue(
+            'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'flexslider_slide` WHERE `id_shop` = ' . $idShop
+        );
+        $source = _PS_ALL_THEMES_DIR_ . $theme . '/assets/img/hero.jpg';
+        if ($has > 0 || !is_file($source)) {
+            return false;
+        }
+        $base = FlexSliderImage::getBaseDir();
+        $thumbs = FlexSliderImage::getThumbDir();
+        if ((!is_dir($thumbs) && !@mkdir($thumbs, 0755, true)) || !is_writable($base) || !is_writable($thumbs)) {
+            return false;
+        }
+        $name = 'slide_megtheme_' . time() . '.jpg';
+        if (!FlexSliderImage::isSafeName($name)) {
+            return false;
+        }
+        $ok = ImageManager::resize($source, $thumbs . 'front_' . $name, 1920, null, 'jpg')
+            && ImageManager::resize($source, $thumbs . 'admin_' . $name, 400, null, 'jpg')
+            && @copy($source, $base . $name);
+        if (!$ok) {
+            foreach ([$thumbs . 'front_' . $name, $thumbs . 'admin_' . $name, $base . $name] as $file) {
+                if (is_file($file)) {
+                    @unlink($file);
+                }
+            }
+
+            return false;
+        }
+        $clean = function ($key, $max) use ($texts) {
+            $value = isset($texts[$key]) && is_scalar($texts[$key]) ? trim(strip_tags((string) $texts[$key])) : '';
+
+            return Tools::substr($value, 0, $max);
+        };
+        $slide = new FlexSliderSlide();
+        $slide->id_shop = $idShop;
+        $slide->image = $name;
+        $slide->id_lang = 0;
+        $slide->position = (int) FlexSliderSlide::getNextPosition(0, $idShop);
+        $slide->active = true;
+        $slide->title = $clean('title', 120);
+        $slide->caption = $clean('caption', 300);
+        $slide->button_label = $clean('button', 60);
+        $slide->url = $this->context->link->getPageLink('new-products');
+        $slide->new_window = false;
+        $slide->video_url = '';
+        $slide->alt = $clean('title', 120);
+        if (!$slide->add()) {
+            return false;
+        }
+        Configuration::updateValue('FLEXSLIDER_FULLWIDTH', 1);
+        Tools::clearCache();
+
+        return true;
     }
 
     /**

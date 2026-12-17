@@ -119,3 +119,6 @@ $_MODULE['<{megthemesettings}prestashop>notice_eb8d819c6a2e76b9b732a2299d5a592e'
 $_MODULE['<{megthemesettings}prestashop>callback_3778cb0f1dbb44eea0cf13980f5a45db'] = 'Dieser Shop ist jetzt mit megventure.com verbunden. Sie können diese Seite schließen und im Backoffice zu MEG Theme Settings zurückkehren.';
 $_MODULE['<{megthemesettings}prestashop>callback_8513cf962235a268988f6326ab3b188d'] = 'Die Verbindung wurde abgebrochen. Es wurde nichts an megventure.com gesendet.';
 $_MODULE['<{megthemesettings}prestashop>callback_9b5be5e4d5a62c33cda86088dbe60bdd'] = 'Die Verbindung konnte nicht abgeschlossen werden. Starten Sie im Backoffice erneut über MEG Theme Settings.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_33061e0c0aa0d4160cfc090c80592720'] = 'Nützliches für jeden Tag';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_4c1c7544aeff754a72d2a5c3e2496413'] = 'Jede Woche kommen neue Stücke. Bestellungen gehen innerhalb von zwei Werktagen raus.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_f22c6a5299272fb2676f3a10381289fa'] = 'Neuheiten ansehen';

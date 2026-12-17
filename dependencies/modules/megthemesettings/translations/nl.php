@@ -119,3 +119,6 @@ $_MODULE['<{megthemesettings}prestashop>notice_eb8d819c6a2e76b9b732a2299d5a592e'
 $_MODULE['<{megthemesettings}prestashop>callback_3778cb0f1dbb44eea0cf13980f5a45db'] = 'Deze winkel is nu verbonden met megventure.com. U kunt deze pagina sluiten en teruggaan naar MEG Theme Settings in uw back office.';
 $_MODULE['<{megthemesettings}prestashop>callback_8513cf962235a268988f6326ab3b188d'] = 'De verbinding is geannuleerd. Er is niets naar megventure.com verzonden.';
 $_MODULE['<{megthemesettings}prestashop>callback_9b5be5e4d5a62c33cda86088dbe60bdd'] = 'De verbinding kon niet worden voltooid. Begin opnieuw via MEG Theme Settings in uw back office.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_33061e0c0aa0d4160cfc090c80592720'] = 'Handige dingen voor elke dag';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_4c1c7544aeff754a72d2a5c3e2496413'] = 'Elke week komen er nieuwe stukken bij. Bestellingen gaan binnen twee werkdagen de deur uit.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_f22c6a5299272fb2676f3a10381289fa'] = 'Bekijk wat nieuw is';

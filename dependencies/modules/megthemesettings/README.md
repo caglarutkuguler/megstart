@@ -1,8 +1,8 @@
 # MEG Theme Settings
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 
-Version 1.2.0 · PrestaShop 1.7.0 – 9.x
+Version 1.3.0 · PrestaShop 1.7.0 – 9.x
 
 Settings for the MEG themes sold on [megventure.com](https://megventure.com).
 It comes with the theme and has three jobs: a setup wizard, the colour scheme,
@@ -54,6 +54,15 @@ Settings of other modules are written the way those modules write them:
 `REPORTBROKENLINK_ENABLED`, `HOME_FEATURED_NBR`, the quote module's settings
 row and the Custom text block's text. They belong to those modules:
 uninstalling MEG Theme Settings removes only its own `MTS_` keys.
+
+## First hero slide
+
+When the theme brings Hero Slider (`flexslider`) and the shop has no slide yet,
+the theme's picture `assets/img/hero.jpg` becomes the first slide, with a
+headline, a line of text and a button to the new products page. This happens
+once per theme, on the first back office page after the theme is turned on.
+The slide is an ordinary Hero Slider slide: change or delete it on that
+module's page. Deleting it does not bring it back.
 
 ## HTML in the opening text
 

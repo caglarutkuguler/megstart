@@ -859,27 +859,10 @@ select.form-control:not([size]):not([multiple]),
   color: var(--ms-ink);
   font-size: 1.125rem;
   font-weight: 700;
-  height: 100%;
+  height: auto;
   min-height: 0;
   text-align: center;
-  width: 3.25rem;
-}
-
-#product .product-quantity .input-group-btn-vertical {
-  display: flex;
-  flex-direction: column;
-  float: none;
-  width: 2.25rem;
-}
-
-#product .product-quantity .input-group-btn-vertical .btn {
-  border: 0;
-  border-left: 1px solid color-mix(in srgb, var(--ms-ink) 25%, #fff);
-  border-radius: 0;
-  flex: 1;
-  margin: 0;
-  min-height: 0;
-  padding: 0;
+  width: 3rem;
 }
 
 #product .product-quantity .add {
@@ -1422,4 +1405,284 @@ select.form-control:not([size]):not([multiple]),
 #footer .block_newsletter form .row > .col-xs-12:first-child > div:not(.input-wrapper) {
   flex: 0 0 100%;
   order: 3;
+}
+
+/* ---- Quantity: minus on the left, plus on the right, large enough to tap --- */
+.bootstrap-touchspin {
+  align-items: stretch;
+  background: #fff;
+  border: var(--ms-line);
+  border-radius: var(--ms-radius);
+  box-shadow: none;
+  display: inline-flex;
+  float: none;
+  overflow: hidden;
+  width: auto;
+}
+
+.bootstrap-touchspin .input-group-btn-vertical {
+  display: contents;
+}
+
+.bootstrap-touchspin input.form-control,
+.bootstrap-touchspin input.input-group {
+  border: 0;
+  border-radius: 0;
+  color: var(--ms-ink);
+  float: none;
+  font-size: 1.125rem;
+  font-weight: 700;
+  height: auto;
+  min-height: 0;
+  order: 2;
+  padding: 0;
+  text-align: center;
+  width: 3rem;
+}
+
+.bootstrap-touchspin .btn-touchspin,
+.bootstrap-touchspin .input-group-btn-vertical > .btn {
+  align-items: center;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  color: var(--ms-ink);
+  display: inline-flex;
+  flex: 0 0 48px;
+  height: auto;
+  justify-content: center;
+  margin: 0;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+  position: static;
+  width: 48px;
+}
+
+.bootstrap-touchspin .btn-touchspin:hover {
+  background: var(--ms-tint);
+  color: var(--ms-ink);
+}
+
+.bootstrap-touchspin .bootstrap-touchspin-down {
+  order: 1;
+}
+
+.bootstrap-touchspin .bootstrap-touchspin-up {
+  order: 3;
+}
+
+.bootstrap-touchspin .btn-touchspin i,
+.bootstrap-touchspin .btn-touchspin .material-icons {
+  display: none;
+}
+
+.bootstrap-touchspin .btn-touchspin::before {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bootstrap-touchspin .bootstrap-touchspin-up::before {
+  content: "+";
+}
+
+.bootstrap-touchspin .bootstrap-touchspin-down::before {
+  content: "\2212";
+}
+
+#product .product-quantity .qty .bootstrap-touchspin {
+  height: 56px;
+}
+
+#product .product-quantity .qty .bootstrap-touchspin .btn-touchspin {
+  flex-basis: 52px;
+  width: 52px;
+}
+
+#cart .bootstrap-touchspin {
+  height: 44px;
+}
+
+#cart .bootstrap-touchspin .btn-touchspin {
+  flex-basis: 36px;
+  width: 36px;
+}
+
+#cart .bootstrap-touchspin input.form-control {
+  width: 2.25rem;
+}
+
+#cart .product-line-grid-right .qty,
+#cart .product-line-grid-right .price {
+  align-items: center;
+  display: flex;
+}
+
+/* ---- Button words and icons sit on one centre line ------------------------- */
+.btn .material-icons,
+.btn i.material-icons {
+  align-items: center;
+  display: inline-flex;
+  font-size: 1.25rem;
+  height: 1em;
+  line-height: 1;
+  margin: 0;
+  position: static;
+  vertical-align: middle;
+  width: 1em;
+}
+
+#product .product-quantity .add .add-to-cart,
+.btn-primary,
+.btn-secondary {
+  line-height: 1.2;
+}
+
+/* ---- Cart: the picture fills its tile --------------------------------------- */
+#cart .product-line-grid-left img,
+#cart .product-line-grid-left .product-image img {
+  display: block;
+  height: auto;
+  max-width: none;
+  width: 100%;
+}
+
+/* ====================================================================== */
+/* Hero Slider: the home page opens with a picture and a headline         */
+/* ====================================================================== */
+
+.flexslider .fs-caption {
+  padding: 4% max(5%, calc((100% - 1240px) / 2 + 12px));
+}
+
+.flexslider .fs-caption__inner {
+  background: transparent;
+  border-radius: 0;
+  color: var(--ms-ink);
+  max-width: 34rem;
+  padding: 0;
+  text-shadow: none;
+}
+
+.flexslider .fs-caption__title {
+  color: var(--ms-ink);
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0 0 1rem;
+}
+
+.flexslider .fs-caption__text {
+  color: var(--ms-ink);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.5;
+  max-width: 28rem;
+}
+
+.flexslider .fs-caption__btn,
+.flexslider .fs-caption__btn:hover,
+.flexslider .fs-caption__btn:focus {
+  align-items: center;
+  background: var(--ms-primary);
+  border-radius: var(--ms-radius);
+  color: #fff;
+  display: inline-flex;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  min-height: 52px;
+  padding: 0 1.625rem;
+  transform: none;
+}
+
+.flexslider .fs-caption__btn:hover,
+.flexslider .fs-caption__btn:focus {
+  background: var(--ms-ink);
+}
+
+.flexslider {
+  border-bottom: var(--ms-shelf);
+}
+
+@media (max-width: 767.98px) {
+  /* On a phone the words stand under the picture, not on it. */
+  .flexslider .fs-img {
+    aspect-ratio: 16 / 9;
+    object-position: right center;
+  }
+
+  .flexslider .fs-caption {
+    background: var(--ms-tint);
+    padding: 1.5rem 1rem 1.75rem;
+    position: static;
+  }
+}
+
+#index .flexslider {
+  margin-bottom: 0;
+}
+
+/* With a hero on top, the opening text is the introduction under it. */
+#index .flexslider ~ #custom-text h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 24ch;
+}
+
+#cart .bootstrap-touchspin {
+  flex: 0 0 112px;
+  max-width: none;
+  width: 112px;
+}
+
+#cart .product-line-grid-right .qty {
+  flex: 0 0 auto;
+  max-width: none;
+  padding-right: 0.75rem;
+  width: auto;
+}
+
+#cart .product-line-grid-right .price {
+  flex: 1 1 auto;
+  max-width: none;
+  width: auto;
+}
+
+/* Phones: the logo sits in the top bar, so the bar is white there and any
+   logo stays readable; the newsletter band keeps inside the screen. */
+@media (max-width: 767px) {
+  #header .header-nav {
+    background: #fff;
+    border-bottom: var(--ms-line);
+  }
+
+  #header .header-nav,
+  #header .header-nav a,
+  #header .header-nav .material-icons,
+  #header .header-nav #menu-icon .material-icons,
+  #header .header-nav .blockcart .header,
+  #header .header-nav .user-info a,
+  #header .header-nav .blockcart .header > i,
+  #header .header-nav .blockcart .header > a > i,
+  #header .header-nav .blockcart .material-icons.shopping-cart,
+  #header .header-nav .blockcart.inactive .header .material-icons.shopping-cart,
+  #header .header-nav .blockcart.active .header .material-icons.shopping-cart {
+    color: var(--ms-ink);
+  }
+
+  .block_newsletter {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .block_newsletter > .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .block_newsletter > .row > [class*="col-"] {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }

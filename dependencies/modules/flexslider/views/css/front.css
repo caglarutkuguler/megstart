@@ -1,0 +1,480 @@
+/**
+ * 2019-2026 MEG Venture — Hero Slider storefront styles.
+ *
+ * Layout only; per-instance values (fixed height) arrive as the --fs-height
+ * custom property on .flexslider, so this file stays static and cacheable.
+ *
+ * The slider is usable before front.js runs: the first slide is shown and every
+ * link works. front.js then adds .fs-ready and reveals the arrows and dots.
+ */
+
+.flexslider {
+    position: relative;
+    width: 100%;
+    margin: 0 0 1.5rem;
+    box-sizing: border-box;
+}
+
+.flexslider * {
+    box-sizing: border-box;
+}
+
+/* Edge-to-edge: cancel the theme's content margins.
+   100vw includes the vertical scrollbar, but the page's content box does not, so
+   a raw 100vw breakout overflows by the scrollbar width and adds a phantom
+   horizontal scrollbar. front.js measures that width once and exposes it as
+   --fs-sbw on <html>; we subtract it here (and re-centre by half of it, since the
+   theme's content column is centred). Falls back to plain 100vw before JS runs. */
+.flexslider.fs-fullwidth {
+    width: calc(100vw - var(--fs-sbw, 0px));
+    max-width: calc(100vw - var(--fs-sbw, 0px));
+    margin-left: calc(50% - 50vw + var(--fs-sbw, 0px) / 2);
+    margin-right: calc(50% - 50vw + var(--fs-sbw, 0px) / 2);
+}
+
+.fs-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fs-slides {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fs-slide {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.fs-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: inherit;
+    font: inherit;
+}
+
+a.fs-media,
+button.fs-media {
+    cursor: pointer;
+}
+
+.fs-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* --- Fixed height ------------------------------------------------------- */
+
+.flexslider.fs-fixed .fs-slide,
+.flexslider.fs-fixed .fs-media,
+.flexslider.fs-fixed .fs-img,
+.flexslider.fs-fixed .fs-viewport {
+    height: var(--fs-height, 480px);
+}
+
+/* --- Fade mode ---------------------------------------------------------- */
+/* The active slide is in normal flow (so the viewport takes its height); the
+   others are stacked over it and cross-fade in. Works with no JavaScript
+   because the template marks the first slide .is-active. */
+
+.fs-anim-fade .fs-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.fs-anim-fade .fs-slide.is-active {
+    position: relative;
+    z-index: 1;
+    opacity: 1;
+}
+
+/* A faded-out slide sits under the active one; keep clicks off it. */
+.fs-anim-fade.fs-ready .fs-slide:not(.is-active) {
+    pointer-events: none;
+}
+
+/* --- Slide mode --------------------------------------------------------- */
+
+.fs-anim-slide .fs-slides {
+    display: flex;
+    flex-wrap: nowrap;
+    transform: translateX(calc(var(--fs-index, 0) * -100%));
+    transition: transform 0.6s ease;
+}
+
+.fs-anim-slide .fs-slide {
+    flex: 0 0 100%;
+    width: 100%;
+}
+
+/* --- Ken Burns ---------------------------------------------------------- */
+
+.flexslider.fs-kenburns .fs-slide.is-active .fs-img {
+    animation: fs-kenburns 8s ease-out both;
+}
+
+@keyframes fs-kenburns {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+/* --- Caption ------------------------------------------------------------ */
+
+.fs-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    padding: 4% 5%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.fs-caption__inner {
+    max-width: 640px;
+    padding: 1rem 1.4rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Only the interactive bits should catch clicks; the rest passes through to
+   the image link / play button underneath. */
+.fs-caption a,
+.fs-caption button {
+    pointer-events: auto;
+}
+
+.fs-cap-left .fs-caption {
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.fs-cap-center .fs-caption {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.fs-cap-right .fs-caption {
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.fs-caption__title {
+    margin: 0 0 0.4rem;
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1.15;
+}
+
+.fs-caption__text {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.fs-caption__btn {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.fs-caption__btn:hover,
+.fs-caption__btn:focus {
+    background: #e4002b;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* --- Play button (video slides) ---------------------------------------- */
+
+.fs-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+}
+
+.fs-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-38%, -50%);
+    border: 14px solid transparent;
+    border-right-width: 0;
+    border-left: 22px solid #fff;
+}
+
+.fs-media--play:hover .fs-play,
+.fs-media--play:focus .fs-play {
+    background: #e4002b;
+    transform: scale(1.08);
+}
+
+/* --- Arrows ------------------------------------------------------------- */
+
+.fs-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #222;
+    cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    transform: translateY(-50%);
+    transition: background 0.2s ease;
+}
+
+.fs-arrow:hover {
+    background: #fff;
+}
+
+.fs-arrow svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fs-arrow--prev {
+    left: 16px;
+}
+
+.fs-arrow--next {
+    right: 16px;
+}
+
+/* --- Dots --------------------------------------------------------------- */
+
+.fs-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.fs-dot {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.fs-dot.is-active {
+    background: #fff;
+    transform: scale(1.25);
+}
+
+/* Controls are inert without JavaScript, so keep them hidden until ready. */
+.flexslider:not(.fs-ready) .fs-arrow,
+.flexslider:not(.fs-ready) .fs-dots {
+    display: none;
+}
+
+/* --- Video lightbox (shared, appended to <body>) ------------------------ */
+
+.fs-lightbox {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fs-lightbox[hidden] {
+    display: none;
+}
+
+.fs-lightbox-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.85);
+    animation: fs-fade 0.2s ease;
+}
+
+.fs-lightbox-dialog {
+    position: relative;
+    width: min(92vw, 1000px);
+    animation: fs-zoom 0.25s ease;
+}
+
+.fs-lightbox-frame {
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    aspect-ratio: 16 / 9;
+}
+
+.fs-lightbox-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.fs-lightbox-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.fs-lightbox-close:hover {
+    background: #e4002b;
+}
+
+body.fs-lightbox-open {
+    overflow: hidden;
+}
+
+@keyframes fs-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fs-zoom {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+    .fs-lightbox-frame {
+        position: relative;
+        height: 0;
+        padding-top: 56.25%;
+    }
+
+    .fs-lightbox-frame iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+/* --- Responsive --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .fs-caption__inner {
+        max-width: 100%;
+    }
+
+    .fs-caption__title {
+        font-size: 1.3rem;
+    }
+
+    .fs-caption__text {
+        font-size: 0.9rem;
+    }
+
+    .fs-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .fs-play {
+        width: 60px;
+        height: 60px;
+        margin: -30px 0 0 -30px;
+    }
+}
+
+/* --- Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .fs-anim-fade .fs-slide,
+    .fs-anim-slide .fs-slides,
+    .fs-caption__btn,
+    .fs-arrow,
+    .fs-dot {
+        transition: none;
+    }
+
+    .flexslider.fs-kenburns .fs-slide.is-active .fs-img {
+        animation: none;
+    }
+}

@@ -2,6 +2,20 @@
 
 All notable changes to **MEG Start, Classic edition** (`megstart`, branch `classic`).
 
+## 1.2.0 - 2026-12-17
+
+### Added
+
+- Home page hero. Hero Slider 2.1.0 comes with the theme and leads the home page. The theme's own picture (`assets/img/hero.jpg`, drawn for the theme) with a headline, a line of text and a button is its first slide until it is replaced in Hero Slider. The opening text is now the introduction under the hero. A shop that already has slides keeps them; nothing is added there.
+- MEG Theme Settings 1.3.0, which places that first slide once.
+
+### Changed
+
+- Quantity: a minus button, the number and a plus button side by side, each large enough to tap, on the product page and in the cart.
+- Icon and label sit on one line and in the middle of every button.
+- Cart: product pictures fill their tile; no empty strip beside them.
+- Phones: the top bar is white with an ink line, so a dark logo stays readable; the newsletter band no longer runs past the edge of the screen.
+
 ## 1.1.0 - 2026-12-17
 
 ### Changed

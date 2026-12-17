@@ -2,6 +2,13 @@
 
 All notable changes to **MEG Theme Settings** (`megthemesettings`).
 
+## [1.3.0] - 2026-12-17
+
+### Added
+
+- When the theme brings Hero Slider and the shop has no slide yet, the theme's own picture (`assets/img/hero.jpg`) becomes the first slide, with a headline, a line of text and a button to the new products page, so the home page opens with a hero. It happens once per theme, on the first back office page after the theme is turned on, and only reads and writes files inside the shop. New key: `MTS_HERO_SEEDED`, removed on uninstall.
+- Hero Slider leads the home page when the wizard reorders the home page blocks.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
