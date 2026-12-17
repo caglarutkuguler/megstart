@@ -2,6 +2,24 @@
 
 All notable changes to **MEG Start** (`megstart`).
 
+## 1.1.0 - 2026-12-17
+
+### Changed
+
+- The design now goes beyond colour. One rule runs through every page: ink outlines two pixels wide on everything that can be pressed or typed in, and a thick ink line under everything that is for sale.
+- Header: the logo and a wide search field on the first row, the departments on their own row under it.
+- Type: Figtree on every element, large tight headings.
+- Buttons and form fields: one height, one radius, no capitals; the main button is filled, every other button is white with an ink outline.
+- Product card: picture on a tinted tile with a shelf line, name and price left-aligned, a full-width "Add to cart" button.
+- Product page: large title and price; quantity and "Add to cart" share one row and one height, and a module button beside them (WhatsApp) takes the full width of the next row instead of sitting half-aligned; price alert, sharing and issue report are one row of text links; description and details on a tinted band.
+- Category page: filters and category list under ink lines, square page numbers; on a phone the products come before the category list and the quote form.
+- Cart: lines separated by ink rules, the order summary in a tinted card with a large total and a full-width checkout button.
+- Footer: newsletter band in the scheme colour across the window, footer under a shelf line.
+
+### Fixed
+
+- Figtree was not applied to body text: the theme's styles sat in a cascade layer that lost to the parent theme. They are now outside any layer.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

@@ -1,24 +1,47 @@
 # MEG Start
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
-Version 1.0.0 · PrestaShop 9.1 · child theme of Hummingbird
+Version 1.1.0 · PrestaShop 9.1 · child theme of Hummingbird
 
 A free, general-purpose storefront theme from [megventure.com](https://megventure.com).
-It restyles Hummingbird, the theme that ships with PrestaShop 9.1: products stand
-on a shelf line, the header and footer are drawn in one ink colour, and three
-colour schemes come with it.
+It redraws Hummingbird, the theme that ships with PrestaShop 9.1: its own header,
+product card, product page, category page, cart and footer, one font, and three
+colour schemes.
 
 ## Requirements
 
 - PrestaShop 9.1 with the Hummingbird theme present in `themes/hummingbird`
   (it ships with PrestaShop 9.1).
 
+## The design
+
+One rule runs through every page: ink outlines two pixels wide on everything
+that can be pressed or typed in, and a thick ink line, the shelf line, under
+everything that is for sale.
+
+- Header: logo and a wide search field on the first row, departments on their
+  own row under it, closed by an ink line.
+- Type: Figtree everywhere, large tight headings.
+- Buttons and fields: one height, one radius, no capitals. The main button is
+  filled; every other button is white with an ink outline that fills on hover.
+- Product card: picture on a tinted tile with a shelf line, name and price
+  left-aligned.
+- Product page: large title and price. Quantity and "Add to cart" share one
+  row and one height; a button a module adds beside them takes the full width
+  of the next row. Price alert, sharing and issue report are one row of links.
+- Category page: filters under ink lines, square page numbers; on a phone the
+  products come first.
+- Cart: lines separated by ink rules; the order summary is a tinted card with
+  a large total and a full-width checkout button.
+- Footer: newsletter band in the scheme colour, footer under a shelf line.
+
 ## What it changes
 
-- One stylesheet, `assets/css/megstart.css`, in its own cascade layer. PrestaShop
-  merges it into the theme's single cached stylesheet, so the page loads no extra
-  CSS file. Module styles still win over it.
+- One stylesheet, `assets/css/megstart.css` (about 24 KB before compression).
+  Hummingbird keeps its styles in cascade layers; this file sits outside them, so
+  it wins over the parent theme without `!important`. PrestaShop merges it into
+  the theme's single cached stylesheet, so the page loads no extra CSS file.
 - One font, Figtree (variable, 28 KB, served from the theme folder, SIL Open Font
   License in `assets/fonts/OFL.txt`). No request to a font service.
 - No template is overridden and no JavaScript is added.
