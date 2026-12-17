@@ -1,8 +1,8 @@
 # MEG Start
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
-Version 1.1.0 · PrestaShop 9.1 · child theme of Hummingbird
+Version 1.2.0 · PrestaShop 9.1 · child theme of Hummingbird
 
 A free, general-purpose storefront theme from [megventure.com](https://megventure.com).
 It redraws Hummingbird, the theme that ships with PrestaShop 9.1: its own header,
@@ -20,6 +20,8 @@ One rule runs through every page: ink outlines two pixels wide on everything
 that can be pressed or typed in, and a thick ink line, the shelf line, under
 everything that is for sale.
 
+- Home page: opens with a hero (Hero Slider). The theme's own picture is the
+  first slide until you replace it; your opening text is the introduction under it.
 - Header: logo and a wide search field on the first row, departments on their
   own row under it, closed by an ink line.
 - Type: Figtree everywhere, large tight headings.
@@ -27,8 +29,9 @@ everything that is for sale.
   filled; every other button is white with an ink outline that fills on hover.
 - Product card: picture on a tinted tile with a shelf line, name and price
   left-aligned.
-- Product page: large title and price. Quantity and "Add to cart" share one
-  row and one height; a button a module adds beside them takes the full width
+- Product page: large title and price. Quantity is a minus button, the number and a plus
+  button, each large enough to tap; it shares one row and one height with
+  "Add to cart"; a button a module adds beside them takes the full width
   of the next row. Price alert, sharing and issue report are one row of links.
 - Category page: filters under ink lines, square page numbers; on a phone the
   products come first.
@@ -57,7 +60,8 @@ turning the theme on installs them.
 
 | Module | Folder | Version | Where it shows |
 | --- | --- | --- | --- |
-| MEG Theme Settings | `megthemesettings` | 1.2.0 | Setup wizard, colour scheme |
+| MEG Theme Settings | `megthemesettings` | 1.3.0 | Setup wizard, colour scheme |
+| Hero Slider | `flexslider` | 2.1.0 | Home page hero: picture, headline, button |
 | Blog | `blogmeg` | 1.0.3 | Home page (after posts are written), own pages |
 | Product FAQ and Customer Questions | `megfaq` | 1.4.1 | Product page; home page, once a shared entry is published |
 | Quote Request Pro | `priceandorder` | 2.1.8 | Button on every page |
@@ -68,7 +72,7 @@ turning the theme on installs them.
 | Report an Issue | `reportbrokenlink` | 4.2.2 | Product page |
 
 A shop that already has one of these modules gets its files replaced by the
-version in the theme package. Switching to another theme turns all nine off;
+version in the theme package. Switching to another theme turns all ten off;
 switching back to MEG Start turns them on again.
 
 ## Installing

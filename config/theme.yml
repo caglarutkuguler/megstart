@@ -5,7 +5,7 @@
 parent: hummingbird
 name: megstart
 display_name: MEG Start
-version: 1.1.0
+version: 1.2.0
 author:
   name: MEG Venture
   email: info@megventure.com
@@ -55,6 +55,7 @@ global_settings:
     - ps_supplierlist
     to_enable:
     - megthemesettings
+    - flexslider
     - blogmeg
     - megfaq
     - priceandorder
@@ -93,6 +94,7 @@ global_settings:
       - ps_searchbar
       - null
       displayHome:
+      - flexslider
       - ps_customtext
       - ps_featuredproducts
       - ps_newproducts
@@ -265,6 +267,7 @@ theme_settings:
 dependencies:
   modules:
   - megthemesettings
+  - flexslider
   - blogmeg
   - megfaq
   - priceandorder

@@ -1106,3 +1106,136 @@ h2,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ====================================================================== */
+/* Quantity: minus on the left, plus on the right, large enough to tap    */
+/* ====================================================================== */
+
+.quantity-button__group {
+  flex-wrap: nowrap;
+}
+
+.page-product .product__quantity .btn {
+  font-size: 1.5rem;
+  width: 52px;
+}
+
+.page-product .product__quantity .form-control {
+  width: 3rem;
+}
+
+.product-line .quantity-button__group {
+  height: 48px;
+}
+
+.product-line .quantity-button__group .btn {
+  min-height: 0;
+  width: 48px;
+}
+
+.product-line .quantity-button__group .form-control {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  min-height: 0;
+  text-align: center;
+  width: 3rem;
+}
+
+/* Button words and icons sit on one centre line. */
+.btn .material-icons {
+  align-items: center;
+  display: inline-flex;
+  height: 1em;
+  line-height: 1;
+  width: 1em;
+}
+
+/* Cart: the picture fills its tile. */
+.product-line__image img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+/* ====================================================================== */
+/* Hero Slider: the home page opens with a picture and a headline         */
+/* ====================================================================== */
+
+.flexslider .fs-caption {
+  padding: 4% max(5%, calc((100% - 1240px) / 2 + 12px));
+}
+
+.flexslider .fs-caption__inner {
+  background: transparent;
+  border-radius: 0;
+  color: var(--ms-ink);
+  max-width: 34rem;
+  padding: 0;
+  text-shadow: none;
+}
+
+.flexslider .fs-caption__title {
+  color: var(--ms-ink);
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0 0 1rem;
+}
+
+.flexslider .fs-caption__text {
+  color: var(--ms-ink);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.5;
+  max-width: 28rem;
+}
+
+.flexslider .fs-caption__btn,
+.flexslider .fs-caption__btn:hover,
+.flexslider .fs-caption__btn:focus {
+  align-items: center;
+  background: var(--ms-primary);
+  border-radius: var(--ms-radius);
+  color: #fff;
+  display: inline-flex;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  min-height: 52px;
+  padding: 0 1.625rem;
+  transform: none;
+}
+
+.flexslider .fs-caption__btn:hover,
+.flexslider .fs-caption__btn:focus {
+  background: var(--ms-ink);
+}
+
+.flexslider {
+  border-bottom: var(--ms-shelf);
+}
+
+@media (max-width: 767.98px) {
+  /* On a phone the words stand under the picture, not on it. */
+  .flexslider .fs-img {
+    aspect-ratio: 16 / 9;
+    object-position: right center;
+  }
+
+  .flexslider .fs-caption {
+    background: var(--ms-tint);
+    padding: 1.5rem 1rem 1.75rem;
+    position: static;
+  }
+}
+
+/* With a hero on top, the opening text is the introduction under it. */
+.page-content--home .flexslider ~ .ps-customtext h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 24ch;
+}
+
+/* The hero and the opening band meet without a gap. */
+.page-content--home .flexslider {
+  margin-block-end: -2.5rem;
+}

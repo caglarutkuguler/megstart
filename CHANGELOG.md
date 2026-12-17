@@ -2,6 +2,19 @@
 
 All notable changes to **MEG Start** (`megstart`).
 
+## 1.2.0 - 2026-12-17
+
+### Added
+
+- Home page hero. Hero Slider 2.1.0 comes with the theme and leads the home page. The theme's own picture (`assets/img/hero.jpg`, drawn for the theme) with a headline, a line of text and a button is its first slide until it is replaced in Hero Slider. The opening text is now the introduction under the hero. A shop that already has slides keeps them; nothing is added there.
+- MEG Theme Settings 1.3.0, which places that first slide once.
+
+### Changed
+
+- Quantity: a minus button, the number and a plus button side by side, each large enough to tap, on the product page and in the cart.
+- Icon and label sit on one line and in the middle of every button.
+- Cart: product pictures fill their tile; no empty strip beside them.
+
 ## 1.1.0 - 2026-12-17
 
 ### Changed
@@ -28,5 +41,5 @@ All notable changes to **MEG Start** (`megstart`).
 - Home page without the image slider and banner; the Custom text block is the opening band.
 - Home page opening shelf: six featured products under the opening band, on one shelf line, without buttons.
 - Eight free MEG modules in `dependencies/modules`: Blog, Product FAQ, Quote Request Pro, WhatsApp Chat, Smart Scroll Buttons, Price Alert, Social Share Buttons, Report an Issue. Product FAQ (1.4.0) and Blog are placed on the home page.
-- All nine modules are installed when the theme is turned on. Product FAQ 1.4.1, Quote Request Pro 2.1.8, Smart Scroll Buttons 2.2.3 and Report an Issue 4.2.2 are the versions that can be installed in one step with each other.
+- All bundled modules are installed when the theme is turned on. Product FAQ 1.4.1, Quote Request Pro 2.1.8, Smart Scroll Buttons 2.2.3 and Report an Issue 4.2.2 are the versions that can be installed in one step with each other.
 - Setup wizard in MEG Theme Settings 1.2.0: colours, modules, their first settings and the home page in six steps, offered by a link on the theme page after the theme is turned on.

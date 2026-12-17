@@ -1,0 +1,5 @@
+# Uploaded slide images only — block any executable/script file from running here.
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phps|pl|py|cgi|sh|asp|aspx)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

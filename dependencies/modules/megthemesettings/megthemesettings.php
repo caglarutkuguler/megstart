@@ -26,7 +26,7 @@ require_once dirname(__FILE__) . '/classes/MtsSetup.php';
  */
 class Megthemesettings extends Module
 {
-    const VERSION = '1.2.0';
+    const VERSION = '1.3.0';
     const SERVER = 'https://megventure.com';
     const SERVER_MODULE = 'megventureupdateserver';
     const SERVER_LANGS = 'en,tr,fr,es,de,it,nl,pl,pt';
@@ -60,7 +60,7 @@ class Megthemesettings extends Module
 
     public function uninstall()
     {
-        foreach (['MTS_SCHEME', 'MTS_TOKEN', 'MTS_ACCOUNT', 'MTS_STATE', 'MTS_LISTED', 'MTS_LAST_REPORT', 'MTS_LAST_ERROR', 'MTS_WIZARD_DONE'] as $key) {
+        foreach (['MTS_SCHEME', 'MTS_TOKEN', 'MTS_ACCOUNT', 'MTS_STATE', 'MTS_LISTED', 'MTS_LAST_REPORT', 'MTS_LAST_ERROR', 'MTS_WIZARD_DONE', 'MTS_HERO_SEEDED'] as $key) {
             Configuration::deleteByName($key);
         }
 
@@ -271,8 +271,36 @@ class Megthemesettings extends Module
      * The time is recorded before the call, so a failure is not retried on
      * the next page.
      */
+    /**
+     * Once per theme: when the theme brought Hero Slider and the shop has no
+     * slide yet, the theme's own picture becomes the first slide, so the home
+     * page opens with a hero instead of an empty space. Local files only.
+     */
+    private function seedHeroOnce()
+    {
+        try {
+            $theme = $this->activeTheme();
+            if (!MtsSchemes::isMegTheme($theme) || (string) Configuration::get('MTS_HERO_SEEDED') === $theme) {
+                return;
+            }
+            $setup = new MtsSetup($this, $this->context);
+            if (!$setup->isOn('flexslider')) {
+                return;
+            }
+            $setup->seedHero($theme, [
+                'title' => $this->l('Useful things for every day'),
+                'caption' => $this->l('New pieces arrive every week. Orders leave within two working days.'),
+                'button' => $this->l('See what is new'),
+            ]);
+            Configuration::updateValue('MTS_HERO_SEEDED', $theme);
+        } catch (Exception $e) {
+            return;
+        }
+    }
+
     public function hookDisplayBackOfficeHeader()
     {
+        $this->seedHeroOnce();
         if (!$this->isConnected()) {
             return '';
         }

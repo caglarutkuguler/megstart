@@ -1,0 +1,128 @@
+/**
+ * 2019-2026 MEG Venture — Hero Slider configuration page styling.
+ * Loaded only on the module's own configure page.
+ */
+
+.fs-admin .fs-help ol {
+    margin: 0;
+    padding: 15px 15px 10px 32px;
+    line-height: 1.7;
+}
+
+.fs-admin .fs-help-tip {
+    margin: 0;
+    padding: 0 15px 15px;
+    color: #555;
+}
+
+.fs-admin .fs-health {
+    padding: 12px 15px 2px;
+}
+
+.fs-admin .fs-health .alert {
+    margin-bottom: 10px;
+}
+
+.fs-admin .fs-form h4 {
+    margin-top: 0;
+}
+
+.fs-admin .fs-empty {
+    padding: 20px;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.fs-admin .fs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 10px 0;
+}
+
+.fs-admin .fs-card {
+    border: 1px solid #dfe4e8;
+    border-radius: 4px;
+    background: #fff;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.fs-admin .fs-card--off {
+    opacity: 0.6;
+}
+
+.fs-admin .fs-card__thumb {
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6f8f9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.fs-admin .fs-card__thumb img {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: cover;
+}
+
+.fs-admin .fs-card__video {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 12px;
+}
+
+.fs-admin .fs-missing {
+    color: #c0392b;
+    font-size: 12px;
+}
+
+.fs-admin .fs-card__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0 6px;
+}
+
+.fs-admin .fs-card__name {
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fs-admin .fs-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+.fs-admin .fs-inline {
+    display: inline;
+    margin: 0;
+}
+
+.fs-admin .fs-edit {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #dfe4e8;
+}
+
+.fs-admin .fs-edit .form-group {
+    margin-bottom: 8px;
+}
