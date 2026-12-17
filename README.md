@@ -34,7 +34,7 @@ turning the theme on installs them.
 
 | Module | Folder | Version | Where it shows |
 | --- | --- | --- | --- |
-| MEG Theme Settings | `megthemesettings` | 1.0.1 | Colour scheme |
+| MEG Theme Settings | `megthemesettings` | 1.1.0 | Setup wizard, colour scheme |
 | Blog | `blogmeg` | 1.0.3 | Home page (after posts are written), own pages |
 | Product FAQ and Customer Questions | `megfaq` | 1.4.1 | Product page; home page, once a shared entry is published |
 | Quote Request Pro | `priceandorder` | 2.1.8 | Button on every page |
@@ -54,9 +54,19 @@ switching back to MEG Start turns them on again.
 on MEG Start. The zip is about 1.7 MB; a server whose PHP upload limit is 2 MB or
 less needs the limit raised, or the `megstart` folder copied to `themes/` by FTP.
 
+## Setup wizard
+
+After **Use this theme**, the theme page shows a line with the link **Complete
+the setup**. It opens MEG Theme Settings, where six short steps pick the
+colours, switch the theme's modules on or off, fill in their first settings
+(WhatsApp number, quote address, questions on the home page and so on), set
+the home page's opening text and shelves, and offer the optional megventure.com
+connection. Every step can be opened again later under **Modules > MEG Theme
+Settings > Configure**. The wizard makes no request outside the shop.
+
 ## Colour schemes
 
-Market, harbour and violet. Choose one in **MEG Theme Settings**, which comes with
+Market, harbour and violet. Choose one in the first step of **MEG Theme Settings**, which comes with
 the theme (`dependencies/modules/megthemesettings`). Without that module the theme
 uses the market scheme.
 

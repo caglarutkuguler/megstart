@@ -1,17 +1,60 @@
 # MEG Theme Settings
 
-**Version:** 1.0.1
+**Version:** 1.1.0
 
-Version 1.0.1 · PrestaShop 1.7.0 – 9.x
+Version 1.1.0 · PrestaShop 1.7.0 – 9.x
 
 Settings for the MEG themes sold on [megventure.com](https://megventure.com).
-It comes with the theme and has two jobs: the colour scheme, and an optional
-listing on the megventure.com reference page.
+It comes with the theme and has three jobs: a setup wizard, the colour scheme,
+and an optional listing on the megventure.com reference page.
+
+## Setup wizard
+
+When a MEG theme is turned on, the theme page, the Module Manager and the
+dashboard show one line with a link, **Complete the setup**, until the wizard
+is finished or the reminder is hidden. The wizard is the module's
+configuration page and stays there afterwards; every step can be opened and
+saved again at any time.
+
+1. **Colours.** The theme's colour schemes, each with a small preview.
+2. **Modules.** The modules the theme brought, with their state. A module can
+   be installed, switched off or switched on. PrestaShop's own `ps_` modules
+   are not listed.
+3. **Module settings.** The settings a new shop needs first, in one form:
+   - WhatsApp Chat: number, floating button, button on product pages;
+   - Quote Request Pro: recipient addresses, floating button;
+   - Product FAQ: questions on the home page, how many, ask-a-question form;
+   - Smart Scroll Buttons: back to top, scroll to bottom;
+   - Social Share Buttons: product pages, floating bar;
+   - Report an Issue: on or off.
+
+   A module that is off shows no fields. Nothing is written when one value is
+   wrong. Every module keeps its own settings page for the rest.
+4. **Home page.** The opening text (a heading and a few lines per language,
+   stored in the Custom text block module), the number of products on the
+   first shelf, and the New products, Best sellers and Products on sale
+   shelves. A shelf whose module is not in the shop cannot be ticked. A text
+   that was written on the Custom text block page is left alone unless the
+   merchant asks to replace it.
+5. **megventure.com.** The optional connection described below. The step can
+   be passed without connecting.
+6. **Summary.** What was chosen, a link to the shop, and **Finish setup**.
+
+The wizard runs in the back office only. It adds nothing to the storefront and
+makes no request outside the shop; the only request this module can make is
+the megventure.com connection, after the Connect button.
+
+Settings of other modules are written the way those modules write them:
+`WHATSAPPMEG_PHONE`, `WHATSAPPMEG_FLOAT_ON`, `WHATSAPPMEG_PROD_ON`,
+`MEGFAQ_ON_HOME`, `MEGFAQ_HOME_COUNT`, `MEGFAQ_ASK`, `BTTM_FRONT_ENABLE`,
+`BTTM_FRONT_ENABLE_STB`, `SP_SHOW_PRODUCT`, `SP_SHOW_FLOATING`,
+`REPORTBROKENLINK_ENABLED`, `HOME_FEATURED_NBR`, the quote module's settings
+row and the Custom text block's text. They belong to those modules:
+uninstalling MEG Theme Settings removes only its own `MTS_` keys.
 
 ## Colour scheme
 
-The configuration page shows the active theme and, when it is a MEG theme, its
-colour schemes. The chosen scheme reaches the storefront as one inline `<style>`
+The first wizard step shows the active theme's colour schemes. The chosen scheme reaches the storefront as one inline `<style>`
 rule with CSS variables (`--meg-ink`, `--meg-primary`, `--meg-pop`,
 `--meg-tint`, and each again as `r,g,b` with the suffix `-rgb`). No file, no script and no request is added to the page.
 
@@ -48,4 +91,5 @@ connection made by MEG Venture Updates is managed in that module.
 
 ```
 php tests/SchemesTest.php
+php tests/WizardTest.php
 ```
