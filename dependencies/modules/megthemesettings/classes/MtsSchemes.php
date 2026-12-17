@@ -49,6 +49,24 @@ class MtsSchemes
     }
 
     /**
+     * @return array scheme name => [role => hex] of a theme, default first; only well-formed colours
+     */
+    public static function colours($theme)
+    {
+        $all = self::all();
+        $out = [];
+        foreach (isset($all[(string) $theme]) ? $all[(string) $theme] : [] as $name => $roles) {
+            foreach ($roles as $role => $hex) {
+                if (preg_match('/^[a-z]{1,16}$/', $role) && preg_match('/^#[0-9A-Fa-f]{6}$/', $hex)) {
+                    $out[$name][$role] = $hex;
+                }
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * @return string the given scheme when the theme has it, else the theme's default, '' for an unknown theme
      */
     public static function resolve($theme, $scheme)

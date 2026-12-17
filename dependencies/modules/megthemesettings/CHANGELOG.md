@@ -2,6 +2,19 @@
 
 All notable changes to **MEG Theme Settings** (`megthemesettings`).
 
+## [1.1.0] - 2026-12-17
+
+### Added
+
+- Setup wizard on the configuration page, in six steps: colours (with a preview of each scheme), the theme's modules (install, switch off, switch on), the first settings of those modules in one form, the home page (opening text, number of products on the first shelf, New products / Best sellers / Products on sale shelves), the optional megventure.com connection, and a summary.
+- A one-line reminder with a link to the wizard on the theme page, the Module Manager and the dashboard while the active MEG theme has not been set up. It goes away when the setup is finished or the reminder is hidden. New hooks: `displayAdminAfterHeader`, `dashboardZoneOne` (PrestaShop 9 dashboard). New key: `MTS_WIZARD_DONE`, removed on uninstall.
+- Translations of the back office texts: Turkish, German, Spanish, French, Italian, Dutch, Polish, Portuguese.
+
+### Changed
+
+- The colour scheme and the megventure.com connection are now wizard steps; they work as before. The wizard itself makes no request outside the shop.
+- Updating from 1.0.x marks a shop that already runs a MEG theme as set up, so it sees no reminder.
+
 ## [1.0.1] - 2026-12-16
 
 ### Added

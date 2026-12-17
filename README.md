@@ -30,8 +30,9 @@ branch.
 
 The home page hook is set to Custom text, Featured products, Product FAQ and Blog.
 Every other module leaves the home page: the image slider and the banner, and on
-PrestaShop 8 also New products, Best sellers and Specials. They can be put back
-under **Design > Positions**. No other hook is changed.
+PrestaShop 8 also New products, Best sellers and Specials. Those three can be
+put back in the **Home page** step of the setup wizard, the others under
+**Design > Positions**. No other hook is changed.
 
 ## Modules that come with the theme
 
@@ -40,7 +41,7 @@ turning the theme on installs them.
 
 | Module | Folder | Version |
 | --- | --- | --- |
-| MEG Theme Settings | `megthemesettings` | 1.0.1 |
+| MEG Theme Settings | `megthemesettings` | 1.1.0 |
 | Blog | `blogmeg` | 1.0.3 |
 | Product FAQ and Customer Questions | `megfaq` | 1.4.1 |
 | Quote Request Pro | `priceandorder` | 2.1.8 |
@@ -53,9 +54,19 @@ turning the theme on installs them.
 A shop that already has one of these modules gets its files replaced by the
 version in the theme package.
 
+## Setup wizard
+
+After **Use this theme**, the theme page shows a line with the link **Complete
+the setup**. It opens MEG Theme Settings, where six short steps pick the
+colours, switch the theme's modules on or off, fill in their first settings
+(WhatsApp number, quote address, questions on the home page and so on), set
+the home page's opening text and shelves, and offer the optional megventure.com
+connection. Every step can be opened again later under **Modules > MEG Theme
+Settings > Configure**. The wizard makes no request outside the shop.
+
 ## Colour schemes
 
-Market, harbour and violet. Choose one in **MEG Theme Settings**. Without that
+Market, harbour and violet. Choose one in the first step of **MEG Theme Settings**. Without that
 module the theme uses the market scheme.
 
 ## Installing
