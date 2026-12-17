@@ -448,7 +448,7 @@ class MtsSetup
      * @param array $in featured (number), blocks (names switched on), title and text (per language id),
      *                  replace (language ids whose text written elsewhere may be replaced)
      *
-     * @return string[] error codes: featured, text, block; empty when saved
+     * @return string[] error codes: featured, long, text, block; empty when saved
      */
     public function saveHome(array $in)
     {
@@ -476,6 +476,9 @@ class MtsSetup
                     isset($titles[$idLang]) ? $titles[$idLang] : '',
                     isset($texts[$idLang]) ? $texts[$idLang] : ''
                 );
+                if ($html === null) {
+                    return ['long'];
+                }
                 // An empty pair leaves the text as it is: the block needs a text in the default language.
                 if ($html === '' || (!$now['foreign'] && $html === MtsWizard::openingHtml($now['title'], $now['text']))) {
                     continue;

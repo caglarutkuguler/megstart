@@ -155,7 +155,26 @@
       {if $mts_opening === null}
         <p class="text-muted">{l s='The Custom text block module is off, so the home page has no opening text.' mod='megthemesettings'}</p>
       {else}
-        <p>{l s='A heading and a few lines above the first products. Leave both fields of a language empty to keep its present text.' mod='megthemesettings'}</p>
+        {assign var=mts_c value=$mts_colours[$mts_scheme]}
+        <div class="mts-where">
+          <div class="mts-where__page" aria-hidden="true">
+            <span class="mts-where__bar" style="background:{$mts_c.ink|escape:'html':'UTF-8'}"><i></i><i></i><i></i></span>
+            <span class="mts-where__band" style="background:{$mts_c.tint|escape:'html':'UTF-8'};outline-color:{$mts_c.primary|escape:'html':'UTF-8'}">
+              <b style="color:{$mts_c.ink|escape:'html':'UTF-8'}">{l s='Your heading' mod='megthemesettings'}</b>
+              <em style="color:{$mts_c.ink|escape:'html':'UTF-8'}">{l s='Your text' mod='megthemesettings'}</em>
+            </span>
+            <span class="mts-where__shelf"><u></u><u></u><u></u><u></u><u></u><u></u></span>
+            <span class="mts-where__note">{l s='First shelf of products' mod='megthemesettings'}</span>
+            <span class="mts-where__rest"></span>
+            <span class="mts-where__rest"></span>
+          </div>
+          <div class="mts-where__words">
+            <p><strong>{l s='Where it shows' mod='megthemesettings'}</strong></p>
+            <p>{l s='In the coloured band at the top of the home page, right under the menu and above the first shelf of products. The picture shows the band with your current colours.' mod='megthemesettings'}</p>
+            <p>{l s='Leave both fields of a language empty to keep its present text.' mod='megthemesettings'}</p>
+            <p class="help-block">{l s='Both fields accept HTML. A heading keeps these tags: %1$s. A text keeps those and also: %2$s. A link keeps its address only. Everything else, such as scripts, styles, pictures, frames and attributes, is removed when you save.' sprintf=[$mts_tags_inline, $mts_tags_block] mod='megthemesettings'}</p>
+          </div>
+        </div>
         {foreach from=$mts_opening key=id_lang item=one}
           <div class="form-group">
             <label class="control-label col-lg-3" for="mts_title_{$id_lang|intval}">{$one.iso|escape:'html':'UTF-8'|upper}</label>
@@ -167,7 +186,7 @@
                 </div>
               {/if}
               <input type="text" class="mts-wide" id="mts_title_{$id_lang|intval}" name="mts[title][{$id_lang|intval}]" value="{$one.title|escape:'html':'UTF-8'}" maxlength="{$mts_title_max|intval}" placeholder="{l s='Heading' mod='megthemesettings'}">
-              <textarea class="mts-wide" name="mts[text][{$id_lang|intval}]" rows="3" maxlength="{$mts_text_max|intval}" placeholder="{l s='Text' mod='megthemesettings'}">{$one.text|escape:'html':'UTF-8'}</textarea>
+              <textarea class="mts-wide" name="mts[text][{$id_lang|intval}]" rows="5" maxlength="{$mts_text_max|intval}" placeholder="{l s='Text' mod='megthemesettings'}">{$one.text|escape:'html':'UTF-8'}</textarea>
             </div>
           </div>
         {/foreach}

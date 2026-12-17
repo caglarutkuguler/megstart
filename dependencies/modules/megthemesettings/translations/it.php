@@ -21,6 +21,7 @@ $_MODULE['<{megthemesettings}prestashop>megthemesettings_5e19fa352218001079d36c2
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_d013abf2eb17311c44990f2c6836cd2f'] = 'Inserire almeno un indirizzo e-mail valido per le richieste di preventivo. Separare più indirizzi con virgole.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_5c49e96eff05be930d1c826576ceafb9'] = 'Il numero di domande deve essere un numero intero compreso tra %1$d e %2$d.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_9f756ebd58c702c54537d3124efd4bb3'] = 'Il numero di prodotti deve essere un numero intero compreso tra %1$d e %2$d.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_73f7a235820cf9c7574407a0f9ed7ce9'] = 'Il testo introduttivo è troppo lungo. Un titolo può contenere %1$d caratteri e un testo %2$d, tag HTML inclusi.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_b2e1d121fa3f9bf65bb87b0650615f9c'] = 'Non è stato possibile salvare il testo introduttivo.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_c48e817b3b398dfa7f9dc2103a88b556'] = 'Non è stato possibile aggiungere uno dei blocchi della home page. Verificarlo nella pagina Gestione moduli.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_0a65bd3e744b937ecb07d02156bcb23c'] = 'Non è stato possibile salvare le impostazioni dei preventivi.';
@@ -72,7 +73,13 @@ $_MODULE['<{megthemesettings}prestashop>configure_ea8c2bdeddddd96f381d9e76749225
 $_MODULE['<{megthemesettings}prestashop>configure_7b19b37e7fc3dfe3c3e1ad5b84c7f565'] = 'Home page';
 $_MODULE['<{megthemesettings}prestashop>configure_14fc24e56aecbdc7516f27032d555557'] = 'Testo introduttivo';
 $_MODULE['<{megthemesettings}prestashop>configure_3a245fdbb48934ebcdf7c38703265093'] = 'Il modulo Blocco di testo personalizzato è disattivato, quindi la home page non ha testo introduttivo.';
-$_MODULE['<{megthemesettings}prestashop>configure_424f7a82627b0922aadc16541bf4800d'] = 'Un titolo e alcune righe sopra i primi prodotti. Lasciare vuoti entrambi i campi di una lingua per mantenere il testo attuale.';
+$_MODULE['<{megthemesettings}prestashop>configure_10ad1e9004ff8f5d033b87dfa1f67025'] = 'Il titolo';
+$_MODULE['<{megthemesettings}prestashop>configure_54d555b5782f3e9e45091d7064f9a964'] = 'Il testo';
+$_MODULE['<{megthemesettings}prestashop>configure_5882aa63aa125054d5f6b75098f4b529'] = 'Primo scaffale di prodotti';
+$_MODULE['<{megthemesettings}prestashop>configure_b1c14a75ec9f05cb058d3627a0cfcdcf'] = 'Dove viene mostrato';
+$_MODULE['<{megthemesettings}prestashop>configure_57fbc5293861fb9c2760f3ee355fcbbc'] = 'Nella fascia colorata in alto nella home page, subito sotto il menu e sopra il primo scaffale di prodotti. L\'immagine mostra la fascia con i colori attuali.';
+$_MODULE['<{megthemesettings}prestashop>configure_55b48e37fef027a571fa5dc33d48e69e'] = 'Lasciare vuoti entrambi i campi di una lingua per mantenere il testo attuale.';
+$_MODULE['<{megthemesettings}prestashop>configure_4ffa38f9951303d515ef1f0337bfaf99'] = 'Entrambi i campi accettano HTML. Un titolo conserva questi tag: %1$s. Un testo conserva questi e inoltre: %2$s. Un link conserva solo il proprio indirizzo. Tutto il resto, come script, stili, immagini, frame e attributi, viene rimosso al salvataggio.';
 $_MODULE['<{megthemesettings}prestashop>configure_7062f9c3c0dfd987f086c85534efceb7'] = 'Per questa lingua esiste un testo scritto nella pagina Blocco di testo personalizzato. Resta invariato, a meno di selezionare la casella e digitarne uno nuovo.';
 $_MODULE['<{megthemesettings}prestashop>configure_9745a0077d1395f42a73186a8679d691'] = 'Sostituirlo con il testo seguente';
 $_MODULE['<{megthemesettings}prestashop>configure_0101316665d4f82adaa26d86fbbb2d6e'] = 'Titolo';

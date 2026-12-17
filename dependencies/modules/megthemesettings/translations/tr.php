@@ -21,6 +21,7 @@ $_MODULE['<{megthemesettings}prestashop>megthemesettings_5e19fa352218001079d36c2
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_d013abf2eb17311c44990f2c6836cd2f'] = 'Teklif talepleri için en az bir geçerli e-posta adresi girin. Birden fazla adresi virgülle ayırın.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_5c49e96eff05be930d1c826576ceafb9'] = 'Soru sayısı %1$d ile %2$d arasında bir tam sayı olmalıdır.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_9f756ebd58c702c54537d3124efd4bb3'] = 'Ürün sayısı %1$d ile %2$d arasında bir tam sayı olmalıdır.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_73f7a235820cf9c7574407a0f9ed7ce9'] = 'Açılış metni çok uzun. Bir başlık %1$d karaktere, bir metin %2$d karaktere kadar olabilir; HTML etiketleri de bu sayıya dahildir.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_b2e1d121fa3f9bf65bb87b0650615f9c'] = 'Açılış metni kaydedilemedi.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_c48e817b3b398dfa7f9dc2103a88b556'] = 'Ana sayfa bloklarından biri eklenemedi. Modül Yöneticisi sayfasından kontrol edin.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_0a65bd3e744b937ecb07d02156bcb23c'] = 'Teklif ayarları kaydedilemedi.';
@@ -72,7 +73,13 @@ $_MODULE['<{megthemesettings}prestashop>configure_ea8c2bdeddddd96f381d9e76749225
 $_MODULE['<{megthemesettings}prestashop>configure_7b19b37e7fc3dfe3c3e1ad5b84c7f565'] = 'Ana sayfa';
 $_MODULE['<{megthemesettings}prestashop>configure_14fc24e56aecbdc7516f27032d555557'] = 'Açılış metni';
 $_MODULE['<{megthemesettings}prestashop>configure_3a245fdbb48934ebcdf7c38703265093'] = 'Özel metin bloğu modülü kapalı olduğundan ana sayfada açılış metni yok.';
-$_MODULE['<{megthemesettings}prestashop>configure_424f7a82627b0922aadc16541bf4800d'] = 'Ürünlerin hemen üstündeki bir başlık ve birkaç satır. Bir dilin iki alanını da boş bırakırsanız mevcut metni korunur.';
+$_MODULE['<{megthemesettings}prestashop>configure_10ad1e9004ff8f5d033b87dfa1f67025'] = 'Başlığınız';
+$_MODULE['<{megthemesettings}prestashop>configure_54d555b5782f3e9e45091d7064f9a964'] = 'Metniniz';
+$_MODULE['<{megthemesettings}prestashop>configure_5882aa63aa125054d5f6b75098f4b529'] = 'İlk ürün rafı';
+$_MODULE['<{megthemesettings}prestashop>configure_b1c14a75ec9f05cb058d3627a0cfcdcf'] = 'Nerede görünür';
+$_MODULE['<{megthemesettings}prestashop>configure_57fbc5293861fb9c2760f3ee355fcbbc'] = 'Ana sayfanın üst kısmındaki renkli şeritte, menünün hemen altında ve ilk ürün rafının üstünde. Resim, şeridi seçili renklerinizle gösterir.';
+$_MODULE['<{megthemesettings}prestashop>configure_55b48e37fef027a571fa5dc33d48e69e'] = 'Bir dilin iki alanını da boş bırakırsanız mevcut metin korunur.';
+$_MODULE['<{megthemesettings}prestashop>configure_4ffa38f9951303d515ef1f0337bfaf99'] = 'Her iki alan da HTML kabul eder. Başlıkta şu etiketler kalır: %1$s. Metinde bunlara ek olarak şunlar da kalır: %2$s. Bağlantıların yalnızca adresi kalır. Betikler, stiller, resimler, çerçeveler ve öznitelikler gibi diğer her şey kaydettiğinizde kaldırılır.';
 $_MODULE['<{megthemesettings}prestashop>configure_7062f9c3c0dfd987f086c85534efceb7'] = 'Bu dil için Özel metin bloğu sayfasında yazılmış bir metin var. Kutuyu işaretleyip yeni bir metin yazmadığınız sürece olduğu gibi kalır.';
 $_MODULE['<{megthemesettings}prestashop>configure_9745a0077d1395f42a73186a8679d691'] = 'Bunun yerine aşağıdaki metni kullanın';
 $_MODULE['<{megthemesettings}prestashop>configure_0101316665d4f82adaa26d86fbbb2d6e'] = 'Başlık';
