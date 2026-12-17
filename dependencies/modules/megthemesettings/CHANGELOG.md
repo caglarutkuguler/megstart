@@ -2,6 +2,18 @@
 
 All notable changes to **MEG Theme Settings** (`megthemesettings`).
 
+## [1.2.0] - 2026-12-17
+
+### Added
+
+- Home page step: a small picture of the home page shows where the opening text sits, drawn with the chosen colours.
+- The heading and the text of the opening text accept HTML. An allow list keeps `strong, b, em, i, u, s, small, sub, sup, br, a` in a heading and also `p, ul, ol, li, h3, h4, blockquote` in a text; a link keeps a checked address only. Scripts, styles, frames, forms, pictures, every attribute and every comment are removed before anything is stored. `tests/HtmlTest.php` runs 60 attack strings through both fields.
+
+### Changed
+
+- A heading holds 300 characters and a text 3000, HTML tags included. A longer one is refused with a message instead of being cut.
+- What was typed in the opening text fields stays in the form when the step is refused.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

@@ -1,8 +1,8 @@
 # MEG Theme Settings
 
-**Version:** 1.1.0
+**Version:** 1.2.0
 
-Version 1.1.0 · PrestaShop 1.7.0 – 9.x
+Version 1.2.0 · PrestaShop 1.7.0 – 9.x
 
 Settings for the MEG themes sold on [megventure.com](https://megventure.com).
 It comes with the theme and has three jobs: a setup wizard, the colour scheme,
@@ -30,12 +30,15 @@ saved again at any time.
 
    A module that is off shows no fields. Nothing is written when one value is
    wrong. Every module keeps its own settings page for the rest.
-4. **Home page.** The opening text (a heading and a few lines per language,
-   stored in the Custom text block module), the number of products on the
-   first shelf, and the New products, Best sellers and Products on sale
-   shelves. A shelf whose module is not in the shop cannot be ticked. A text
-   that was written on the Custom text block page is left alone unless the
-   merchant asks to replace it.
+4. **Home page.** The opening text (a heading and a text per language,
+   stored in the Custom text block module), with a small picture of the home
+   page that shows where it sits: in the coloured band under the menu, above
+   the first shelf. Then the number of products on the first shelf, and the
+   New products, Best sellers and Products on sale shelves. A shelf whose
+   module is not in the shop cannot be ticked. A text that holds markup the
+   wizard would not write (pictures, classes, styles) was written on the
+   Custom text block page; it is left alone unless the merchant asks to
+   replace it.
 5. **megventure.com.** The optional connection described below. The step can
    be passed without connecting.
 6. **Summary.** What was chosen, a link to the shop, and **Finish setup**.
@@ -51,6 +54,24 @@ Settings of other modules are written the way those modules write them:
 `REPORTBROKENLINK_ENABLED`, `HOME_FEATURED_NBR`, the quote module's settings
 row and the Custom text block's text. They belong to those modules:
 uninstalling MEG Theme Settings removes only its own `MTS_` keys.
+
+## HTML in the opening text
+
+Both fields accept HTML, through an allow list (`classes/MtsHtml.php`):
+
+- heading: `strong, b, em, i, u, s, small, sub, sup, br, a`;
+- text: those and `p, ul, ol, li, h3, h4, blockquote`;
+- a link keeps its `href` only, and only when it is `http(s)://`, `mailto:`,
+  `tel:`, a path on the shop (`/...`) or an anchor (`#...`).
+
+The input is parsed and written again from the parsed tree, so what is stored
+is never the typed markup itself. Scripts, styles, frames, forms, pictures,
+SVG and the like go with their content; any other unlisted tag loses its
+markup and keeps its text; every attribute goes (event handlers, `style`,
+`class`, `target`); comments go; text is escaped again. A heading holds 300
+characters and a text 3000, tags included; a longer one is refused, not cut.
+Text that is not UTF-8 is refused. PrestaShop's own check of the Custom text
+block runs after that. `tests/HtmlTest.php` holds the attack strings.
 
 ## Colour scheme
 
@@ -92,4 +113,5 @@ connection made by MEG Venture Updates is managed in that module.
 ```
 php tests/SchemesTest.php
 php tests/WizardTest.php
+php tests/HtmlTest.php
 ```

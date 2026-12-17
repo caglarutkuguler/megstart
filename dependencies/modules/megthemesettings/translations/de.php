@@ -21,6 +21,7 @@ $_MODULE['<{megthemesettings}prestashop>megthemesettings_5e19fa352218001079d36c2
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_d013abf2eb17311c44990f2c6836cd2f'] = 'Geben Sie für Angebotsanfragen mindestens eine gültige E-Mail-Adresse ein. Trennen Sie mehrere Adressen durch Kommas.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_5c49e96eff05be930d1c826576ceafb9'] = 'Die Anzahl der Fragen muss eine ganze Zahl zwischen %1$d und %2$d sein.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_9f756ebd58c702c54537d3124efd4bb3'] = 'Die Anzahl der Produkte muss eine ganze Zahl zwischen %1$d und %2$d sein.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_73f7a235820cf9c7574407a0f9ed7ce9'] = 'Der Einleitungstext ist zu lang. Eine Überschrift darf %1$d Zeichen enthalten, ein Text %2$d, einschließlich HTML-Tags.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_b2e1d121fa3f9bf65bb87b0650615f9c'] = 'Der Einleitungstext konnte nicht gespeichert werden.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_c48e817b3b398dfa7f9dc2103a88b556'] = 'Einer der Blöcke der Startseite konnte nicht hinzugefügt werden. Prüfen Sie ihn auf der Seite „Modulmanager“.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_0a65bd3e744b937ecb07d02156bcb23c'] = 'Die Angebotseinstellungen konnten nicht gespeichert werden.';
@@ -72,7 +73,13 @@ $_MODULE['<{megthemesettings}prestashop>configure_ea8c2bdeddddd96f381d9e76749225
 $_MODULE['<{megthemesettings}prestashop>configure_7b19b37e7fc3dfe3c3e1ad5b84c7f565'] = 'Startseite';
 $_MODULE['<{megthemesettings}prestashop>configure_14fc24e56aecbdc7516f27032d555557'] = 'Einleitungstext';
 $_MODULE['<{megthemesettings}prestashop>configure_3a245fdbb48934ebcdf7c38703265093'] = 'Das Modul „Benutzerdefinierter Textblock“ ist deaktiviert, daher hat die Startseite keinen Einleitungstext.';
-$_MODULE['<{megthemesettings}prestashop>configure_424f7a82627b0922aadc16541bf4800d'] = 'Eine Überschrift und einige Zeilen oberhalb der ersten Produkte. Lassen Sie beide Felder einer Sprache leer, um den bisherigen Text beizubehalten.';
+$_MODULE['<{megthemesettings}prestashop>configure_10ad1e9004ff8f5d033b87dfa1f67025'] = 'Ihre Überschrift';
+$_MODULE['<{megthemesettings}prestashop>configure_54d555b5782f3e9e45091d7064f9a964'] = 'Ihr Text';
+$_MODULE['<{megthemesettings}prestashop>configure_5882aa63aa125054d5f6b75098f4b529'] = 'Erstes Produktregal';
+$_MODULE['<{megthemesettings}prestashop>configure_b1c14a75ec9f05cb058d3627a0cfcdcf'] = 'Wo er erscheint';
+$_MODULE['<{megthemesettings}prestashop>configure_57fbc5293861fb9c2760f3ee355fcbbc'] = 'Im farbigen Band oben auf der Startseite, direkt unter dem Menü und oberhalb des ersten Produktregals. Das Bild zeigt das Band mit Ihren aktuellen Farben.';
+$_MODULE['<{megthemesettings}prestashop>configure_55b48e37fef027a571fa5dc33d48e69e'] = 'Lassen Sie beide Felder einer Sprache leer, um den bisherigen Text beizubehalten.';
+$_MODULE['<{megthemesettings}prestashop>configure_4ffa38f9951303d515ef1f0337bfaf99'] = 'Beide Felder akzeptieren HTML. Eine Überschrift behält diese Tags: %1$s. Ein Text behält diese und zusätzlich: %2$s. Ein Link behält nur seine Adresse. Alles andere, etwa Skripte, Stile, Bilder, Frames und Attribute, wird beim Speichern entfernt.';
 $_MODULE['<{megthemesettings}prestashop>configure_7062f9c3c0dfd987f086c85534efceb7'] = 'Für diese Sprache gibt es einen Text, der auf der Seite „Benutzerdefinierter Textblock“ geschrieben wurde. Er bleibt unverändert, sofern das Kästchen nicht angehakt und ein neuer Text eingegeben wird.';
 $_MODULE['<{megthemesettings}prestashop>configure_9745a0077d1395f42a73186a8679d691'] = 'Ersetzen Sie ihn durch den folgenden Text';
 $_MODULE['<{megthemesettings}prestashop>configure_0101316665d4f82adaa26d86fbbb2d6e'] = 'Überschrift';

@@ -19,8 +19,6 @@ class MtsWizard
     const FEATURED_MAX = 24;
     const FAQ_MIN = 1;
     const FAQ_MAX = 20;
-    const TITLE_MAX = 120;
-    const TEXT_MAX = 600;
 
     /**
      * @return string[] step names in the order the wizard shows them
@@ -111,60 +109,27 @@ class MtsWizard
     }
 
     /**
-     * One line of plain text, cut to a length.
-     */
-    public static function line($value, $max)
-    {
-        $value = is_scalar($value) ? (string) $value : '';
-        $value = trim((string) preg_replace('/\s+/u', ' ', strip_tags($value)));
-
-        return function_exists('mb_substr') ? mb_substr($value, 0, $max, 'UTF-8') : substr($value, 0, $max);
-    }
-
-    /**
-     * Plain text that may hold line breaks, cut to a length.
-     */
-    public static function paragraph($value, $max)
-    {
-        $value = is_scalar($value) ? (string) $value : '';
-        $value = str_replace(["\r\n", "\r"], "\n", strip_tags($value));
-        $lines = [];
-        foreach (explode("\n", $value) as $one) {
-            $one = trim((string) preg_replace('/[ \t]+/u', ' ', $one));
-            if ($one !== '') {
-                $lines[] = $one;
-            }
-        }
-        $value = implode("\n", $lines);
-
-        return function_exists('mb_substr') ? mb_substr($value, 0, $max, 'UTF-8') : substr($value, 0, $max);
-    }
-
-    /**
-     * The home page opening text as the wizard writes it: a heading and one
-     * paragraph, everything escaped.
+     * The home page opening text as the wizard writes it: a heading and a
+     * text. Both may hold HTML; MtsHtml keeps the allowed tags and nothing else.
      *
-     * @return string '' when both parts are empty
+     * @return string|null '' when both parts are empty; null when a part is longer than allowed
      */
     public static function openingHtml($title, $text)
     {
-        $title = self::line($title, self::TITLE_MAX);
-        $text = self::paragraph($text, self::TEXT_MAX);
-        $html = '';
-        if ($title !== '') {
-            $html .= '<h2>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h2>';
-        }
-        if ($text !== '') {
-            $html .= '<p>' . str_replace("\n", '<br>', htmlspecialchars($text, ENT_QUOTES, 'UTF-8')) . '</p>';
+        $title = MtsHtml::heading($title);
+        $text = MtsHtml::text($text);
+        if (strlen($title) > MtsHtml::HEADING_MAX || strlen($text) > MtsHtml::TEXT_MAX) {
+            return null;
         }
 
-        return $html;
+        return ($title !== '' ? '<h2>' . $title . '</h2>' : '') . $text;
     }
 
     /**
-     * Reads back a text this wizard wrote.
+     * Reads a stored opening text back into the two fields.
      *
-     * @return array|null ['title' => ..., 'text' => ...]; null when the text has another shape, so it was written elsewhere
+     * @return array|null ['title' => ..., 'text' => ...]; null when the text holds markup the wizard
+     *                    would not write (pictures, classes, styles), so it was written elsewhere
      */
     public static function openingParts($html)
     {
@@ -172,16 +137,26 @@ class MtsWizard
         if ($html === '') {
             return ['title' => '', 'text' => ''];
         }
-        if (!preg_match('#^(?:<h2>([^<]*)</h2>)?\s*(?:<p>((?:[^<]|<br\s*/?>)*)</p>)?$#', $html, $m)) {
+        $title = '';
+        $rest = $html;
+        if (preg_match('#^<h2>(.*?)</h2>(.*)$#s', $html, $m)) {
+            $title = $m[1];
+            $rest = $m[2];
+        }
+        $title = MtsHtml::heading($title);
+        if (MtsHtml::removedSomething()) {
             return null;
         }
-        $title = isset($m[1]) ? $m[1] : '';
-        $text = isset($m[2]) ? (string) preg_replace('#<br\s*/?>#', "\n", $m[2]) : '';
+        $text = MtsHtml::text($rest);
+        if (MtsHtml::removedSomething()) {
+            return null;
+        }
+        // One plain paragraph is shown as plain lines.
+        if (preg_match('#^<p>((?:[^<]|<br>)*)</p>$#', $text, $m)) {
+            $text = str_replace('<br>', "\n", $m[1]);
+        }
 
-        return [
-            'title' => html_entity_decode($title, ENT_QUOTES, 'UTF-8'),
-            'text' => html_entity_decode($text, ENT_QUOTES, 'UTF-8'),
-        ];
+        return ['title' => $title, 'text' => $text];
     }
 
     /**

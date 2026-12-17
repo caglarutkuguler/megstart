@@ -41,3 +41,17 @@ textarea.mts-wide { resize: vertical; }
 .mts-summary dt { font-weight: 600; }
 .mts-summary dd { margin: 0; }
 @media (max-width: 600px) { .mts-summary { grid-template-columns: 1fr; } }
+
+.mts-where { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin: 0 0 18px; }
+.mts-where__page { flex: 0 0 300px; overflow: hidden; border: 1px solid #d5dde2; border-radius: 4px; background: #fff; }
+.mts-where__page > span { display: block; }
+.mts-where__bar { display: flex !important; gap: 8px; align-items: center; height: 24px; padding: 0 10px; }
+.mts-where__bar i { width: 26px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .7); }
+.mts-where__band { margin: 6px; padding: 14px 12px; outline: 2px dashed; outline-offset: -2px; border-radius: 3px; }
+.mts-where__band b { display: block; font-size: 17px; line-height: 1.2; }
+.mts-where__band em { display: block; margin-top: 4px; font-size: 12px; font-style: normal; opacity: .8; }
+.mts-where__shelf { display: flex !important; gap: 5px; padding: 6px 8px 0; }
+.mts-where__shelf u { flex: 1; height: 38px; border-bottom: 2px solid #c9d2d8; border-radius: 2px 2px 0 0; background: #eef1f3; }
+.mts-where__note { padding: 4px 8px 8px; font-size: 11px; color: #6b7b84; }
+.mts-where__rest { height: 14px; margin: 0 8px 6px; border-radius: 2px; background: #f3f5f6; }
+.mts-where__words { flex: 1 1 320px; max-width: 560px; }

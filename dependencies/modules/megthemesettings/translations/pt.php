@@ -21,6 +21,7 @@ $_MODULE['<{megthemesettings}prestashop>megthemesettings_5e19fa352218001079d36c2
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_d013abf2eb17311c44990f2c6836cd2f'] = 'Introduza pelo menos um endereço de e-mail válido para os pedidos de orçamento. Separe vários endereços com vírgulas.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_5c49e96eff05be930d1c826576ceafb9'] = 'O número de perguntas tem de ser um número inteiro entre %1$d e %2$d.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_9f756ebd58c702c54537d3124efd4bb3'] = 'O número de produtos tem de ser um número inteiro entre %1$d e %2$d.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_73f7a235820cf9c7574407a0f9ed7ce9'] = 'O texto de abertura é demasiado longo. Um título pode ter %1$d caracteres e um texto %2$d, incluindo as etiquetas HTML.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_b2e1d121fa3f9bf65bb87b0650615f9c'] = 'Não foi possível guardar o texto de abertura.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_c48e817b3b398dfa7f9dc2103a88b556'] = 'Não foi possível adicionar um dos blocos da página inicial. Verifique-o na página Gestor de módulos.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_0a65bd3e744b937ecb07d02156bcb23c'] = 'Não foi possível guardar as definições de orçamento.';
@@ -72,7 +73,13 @@ $_MODULE['<{megthemesettings}prestashop>configure_ea8c2bdeddddd96f381d9e76749225
 $_MODULE['<{megthemesettings}prestashop>configure_7b19b37e7fc3dfe3c3e1ad5b84c7f565'] = 'Página inicial';
 $_MODULE['<{megthemesettings}prestashop>configure_14fc24e56aecbdc7516f27032d555557'] = 'Texto de abertura';
 $_MODULE['<{megthemesettings}prestashop>configure_3a245fdbb48934ebcdf7c38703265093'] = 'O módulo Bloco de texto personalizado está desligado, por isso a página inicial não tem texto de abertura.';
-$_MODULE['<{megthemesettings}prestashop>configure_424f7a82627b0922aadc16541bf4800d'] = 'Um título e algumas linhas acima dos primeiros produtos. Deixar os dois campos de um idioma vazios mantém o texto atual.';
+$_MODULE['<{megthemesettings}prestashop>configure_10ad1e9004ff8f5d033b87dfa1f67025'] = 'O seu título';
+$_MODULE['<{megthemesettings}prestashop>configure_54d555b5782f3e9e45091d7064f9a964'] = 'O seu texto';
+$_MODULE['<{megthemesettings}prestashop>configure_5882aa63aa125054d5f6b75098f4b529'] = 'Primeira prateleira de produtos';
+$_MODULE['<{megthemesettings}prestashop>configure_b1c14a75ec9f05cb058d3627a0cfcdcf'] = 'Onde aparece';
+$_MODULE['<{megthemesettings}prestashop>configure_57fbc5293861fb9c2760f3ee355fcbbc'] = 'Na faixa colorida no topo da página inicial, logo abaixo do menu e acima da primeira prateleira de produtos. A imagem mostra a faixa com as suas cores atuais.';
+$_MODULE['<{megthemesettings}prestashop>configure_55b48e37fef027a571fa5dc33d48e69e'] = 'Deixar os dois campos de um idioma vazios mantém o texto atual.';
+$_MODULE['<{megthemesettings}prestashop>configure_4ffa38f9951303d515ef1f0337bfaf99'] = 'Ambos os campos aceitam HTML. Um título mantém estas etiquetas: %1$s. Um texto mantém estas e ainda: %2$s. Uma ligação mantém apenas o seu endereço. Tudo o resto, como scripts, estilos, imagens, frames e atributos, é removido ao guardar.';
 $_MODULE['<{megthemesettings}prestashop>configure_7062f9c3c0dfd987f086c85534efceb7'] = 'Este idioma tem um texto escrito na página Bloco de texto personalizado. Mantém-se assim, a menos que marque a caixa e escreva um novo.';
 $_MODULE['<{megthemesettings}prestashop>configure_9745a0077d1395f42a73186a8679d691'] = 'Substitua-o pelo texto abaixo';
 $_MODULE['<{megthemesettings}prestashop>configure_0101316665d4f82adaa26d86fbbb2d6e'] = 'Título';

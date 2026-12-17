@@ -10,6 +10,7 @@ if (!defined('_PS_VERSION_')) {
 
 require_once dirname(__FILE__) . '/classes/MtsSchemes.php';
 require_once dirname(__FILE__) . '/classes/MtsHttp.php';
+require_once dirname(__FILE__) . '/classes/MtsHtml.php';
 require_once dirname(__FILE__) . '/classes/MtsWizard.php';
 require_once dirname(__FILE__) . '/classes/MtsSetup.php';
 
@@ -25,7 +26,7 @@ require_once dirname(__FILE__) . '/classes/MtsSetup.php';
  */
 class Megthemesettings extends Module
 {
-    const VERSION = '1.1.0';
+    const VERSION = '1.2.0';
     const SERVER = 'https://megventure.com';
     const SERVER_MODULE = 'megventureupdateserver';
     const SERVER_LANGS = 'en,tr,fr,es,de,it,nl,pl,pt';
@@ -398,6 +399,7 @@ class Megthemesettings extends Module
             'mail' => $this->l('Enter at least one valid e-mail address for quote requests. Separate several addresses with commas.'),
             'count' => sprintf($this->l('The number of questions must be a whole number between %1$d and %2$d.'), MtsWizard::FAQ_MIN, MtsWizard::FAQ_MAX),
             'featured' => sprintf($this->l('The number of products must be a whole number between %1$d and %2$d.'), MtsWizard::FEATURED_MIN, MtsWizard::FEATURED_MAX),
+            'long' => sprintf($this->l('The opening text is too long. A heading can hold %1$d characters and a text %2$d, HTML tags included.'), MtsHtml::HEADING_MAX, MtsHtml::TEXT_MAX),
             'text' => $this->l('The opening text could not be saved.'),
             'block' => $this->l('One of the home page blocks could not be added. Check it on the Module Manager page.'),
             'save' => $this->l('The quote settings could not be saved.'),
@@ -584,9 +586,23 @@ class Megthemesettings extends Module
                 $blocks[$i]['title'] = isset($titles[$block['name']]) ? $titles[$block['name']] : $block['name'];
             }
             $vars['mts_blocks'] = $blocks;
-            $vars['mts_opening'] = $setup->openingValues();
-            $vars['mts_title_max'] = MtsWizard::TITLE_MAX;
-            $vars['mts_text_max'] = MtsWizard::TEXT_MAX;
+            $opening = $setup->openingValues();
+            if ($opening && $errors && $posted) {
+                // What was typed stays in the form; the template escapes it.
+                foreach ($opening as $idLang => $one) {
+                    foreach (['title', 'text'] as $part) {
+                        if (isset($posted[$part][$idLang]) && is_scalar($posted[$part][$idLang])) {
+                            $opening[$idLang][$part] = (string) $posted[$part][$idLang];
+                        }
+                    }
+                }
+            }
+            $vars['mts_opening'] = $opening;
+            $vars['mts_tags_inline'] = str_replace(',', ', ', MtsHtml::INLINE);
+            $vars['mts_tags_block'] = str_replace(',', ', ', MtsHtml::BLOCK);
+            $vars['mts_title_max'] = MtsHtml::HEADING_MAX;
+            $vars['mts_text_max'] = MtsHtml::TEXT_MAX;
+            $vars['mts_colours'] = MtsSchemes::colours($theme);
         }
         $this->context->smarty->assign($vars);
         $this->context->controller->addCSS($this->_path . 'views/css/admin.css');

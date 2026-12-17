@@ -21,6 +21,7 @@ $_MODULE['<{megthemesettings}prestashop>megthemesettings_5e19fa352218001079d36c2
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_d013abf2eb17311c44990f2c6836cd2f'] = 'Podaj co najmniej jeden poprawny adres e-mail do zapytań ofertowych. Kilka adresów oddziel przecinkami.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_5c49e96eff05be930d1c826576ceafb9'] = 'Liczba pytań musi być liczbą całkowitą z zakresu od %1$d do %2$d.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_9f756ebd58c702c54537d3124efd4bb3'] = 'Liczba produktów musi być liczbą całkowitą z zakresu od %1$d do %2$d.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_73f7a235820cf9c7574407a0f9ed7ce9'] = 'Tekst wprowadzenia jest za długi. Nagłówek może zawierać %1$d znaków, a tekst %2$d, łącznie ze znacznikami HTML.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_b2e1d121fa3f9bf65bb87b0650615f9c'] = 'Nie udało się zapisać tekstu wprowadzenia.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_c48e817b3b398dfa7f9dc2103a88b556'] = 'Nie udało się dodać jednego z bloków strony głównej. Sprawdź go na stronie Menedżer modułów.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_0a65bd3e744b937ecb07d02156bcb23c'] = 'Nie udało się zapisać ustawień zapytań ofertowych.';
@@ -72,7 +73,13 @@ $_MODULE['<{megthemesettings}prestashop>configure_ea8c2bdeddddd96f381d9e76749225
 $_MODULE['<{megthemesettings}prestashop>configure_7b19b37e7fc3dfe3c3e1ad5b84c7f565'] = 'Strona główna';
 $_MODULE['<{megthemesettings}prestashop>configure_14fc24e56aecbdc7516f27032d555557'] = 'Tekst wprowadzenia';
 $_MODULE['<{megthemesettings}prestashop>configure_3a245fdbb48934ebcdf7c38703265093'] = 'Moduł Własny blok tekstowy jest wyłączony, więc strona główna nie ma tekstu wprowadzenia.';
-$_MODULE['<{megthemesettings}prestashop>configure_424f7a82627b0922aadc16541bf4800d'] = 'Nagłówek i kilka wierszy nad pierwszymi produktami. Pozostawienie obu pól danego języka pustych zachowuje jego obecny tekst.';
+$_MODULE['<{megthemesettings}prestashop>configure_10ad1e9004ff8f5d033b87dfa1f67025'] = 'Nagłówek';
+$_MODULE['<{megthemesettings}prestashop>configure_54d555b5782f3e9e45091d7064f9a964'] = 'Tekst';
+$_MODULE['<{megthemesettings}prestashop>configure_5882aa63aa125054d5f6b75098f4b529'] = 'Pierwsza półka z produktami';
+$_MODULE['<{megthemesettings}prestashop>configure_b1c14a75ec9f05cb058d3627a0cfcdcf'] = 'Miejsce wyświetlania';
+$_MODULE['<{megthemesettings}prestashop>configure_57fbc5293861fb9c2760f3ee355fcbbc'] = 'W kolorowym pasie u góry strony głównej, tuż pod menu i nad pierwszą półką z produktami. Obraz pokazuje pas z bieżącymi kolorami.';
+$_MODULE['<{megthemesettings}prestashop>configure_55b48e37fef027a571fa5dc33d48e69e'] = 'Pozostawienie obu pól danego języka pustych zachowuje jego obecny tekst.';
+$_MODULE['<{megthemesettings}prestashop>configure_4ffa38f9951303d515ef1f0337bfaf99'] = 'Oba pola przyjmują HTML. Nagłówek zachowuje te znaczniki: %1$s. Tekst zachowuje je oraz dodatkowo: %2$s. Link zachowuje wyłącznie swój adres. Wszystko inne, na przykład skrypty, style, obrazy, ramki i atrybuty, jest usuwane podczas zapisu.';
 $_MODULE['<{megthemesettings}prestashop>configure_7062f9c3c0dfd987f086c85534efceb7'] = 'Dla tego języka istnieje tekst napisany na stronie Własny blok tekstowy. Pozostaje bez zmian, chyba że zaznaczono pole i wpisano nowy.';
 $_MODULE['<{megthemesettings}prestashop>configure_9745a0077d1395f42a73186a8679d691'] = 'Zastąp go tekstem poniżej';
 $_MODULE['<{megthemesettings}prestashop>configure_0101316665d4f82adaa26d86fbbb2d6e'] = 'Nagłówek';

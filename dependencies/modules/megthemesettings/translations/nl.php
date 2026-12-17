@@ -21,6 +21,7 @@ $_MODULE['<{megthemesettings}prestashop>megthemesettings_5e19fa352218001079d36c2
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_d013abf2eb17311c44990f2c6836cd2f'] = 'Voer minimaal één geldig e-mailadres in voor offerteaanvragen. Scheid meerdere adressen met komma\'s.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_5c49e96eff05be930d1c826576ceafb9'] = 'Het aantal vragen moet een geheel getal tussen %1$d en %2$d zijn.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_9f756ebd58c702c54537d3124efd4bb3'] = 'Het aantal producten moet een geheel getal tussen %1$d en %2$d zijn.';
+$_MODULE['<{megthemesettings}prestashop>megthemesettings_73f7a235820cf9c7574407a0f9ed7ce9'] = 'De openingstekst is te lang. Een kop mag %1$d tekens bevatten en een tekst %2$d, inclusief HTML-tags.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_b2e1d121fa3f9bf65bb87b0650615f9c'] = 'De openingstekst kon niet worden opgeslagen.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_c48e817b3b398dfa7f9dc2103a88b556'] = 'Een van de blokken van de homepage kon niet worden toegevoegd. Controleer dit op de pagina Modulebeheer.';
 $_MODULE['<{megthemesettings}prestashop>megthemesettings_0a65bd3e744b937ecb07d02156bcb23c'] = 'De offerte-instellingen konden niet worden opgeslagen.';
@@ -72,7 +73,13 @@ $_MODULE['<{megthemesettings}prestashop>configure_ea8c2bdeddddd96f381d9e76749225
 $_MODULE['<{megthemesettings}prestashop>configure_7b19b37e7fc3dfe3c3e1ad5b84c7f565'] = 'Homepage';
 $_MODULE['<{megthemesettings}prestashop>configure_14fc24e56aecbdc7516f27032d555557'] = 'Openingstekst';
 $_MODULE['<{megthemesettings}prestashop>configure_3a245fdbb48934ebcdf7c38703265093'] = 'De module Aangepast tekstblok is uit, daarom heeft de homepage geen openingstekst.';
-$_MODULE['<{megthemesettings}prestashop>configure_424f7a82627b0922aadc16541bf4800d'] = 'Een titel en enkele regels boven de eerste producten. Laat beide velden van een taal leeg om de huidige tekst te behouden.';
+$_MODULE['<{megthemesettings}prestashop>configure_10ad1e9004ff8f5d033b87dfa1f67025'] = 'Uw kop';
+$_MODULE['<{megthemesettings}prestashop>configure_54d555b5782f3e9e45091d7064f9a964'] = 'Uw tekst';
+$_MODULE['<{megthemesettings}prestashop>configure_5882aa63aa125054d5f6b75098f4b529'] = 'Eerste schap met producten';
+$_MODULE['<{megthemesettings}prestashop>configure_b1c14a75ec9f05cb058d3627a0cfcdcf'] = 'Waar het wordt getoond';
+$_MODULE['<{megthemesettings}prestashop>configure_57fbc5293861fb9c2760f3ee355fcbbc'] = 'In de gekleurde balk bovenaan de homepage, direct onder het menu en boven het eerste schap met producten. De afbeelding toont de balk met uw huidige kleuren.';
+$_MODULE['<{megthemesettings}prestashop>configure_55b48e37fef027a571fa5dc33d48e69e'] = 'Laat beide velden van een taal leeg om de huidige tekst te behouden.';
+$_MODULE['<{megthemesettings}prestashop>configure_4ffa38f9951303d515ef1f0337bfaf99'] = 'Beide velden accepteren HTML. Een kop behoudt deze tags: %1$s. Een tekst behoudt die en daarnaast: %2$s. Een link behoudt alleen zijn adres. Al het overige, zoals scripts, stijlen, afbeeldingen, frames en attributen, wordt bij het opslaan verwijderd.';
 $_MODULE['<{megthemesettings}prestashop>configure_7062f9c3c0dfd987f086c85534efceb7'] = 'Voor deze taal is er een tekst geschreven op de pagina Aangepast tekstblok. Die blijft staan, tenzij u het vakje aanvinkt en een nieuwe tekst invoert.';
 $_MODULE['<{megthemesettings}prestashop>configure_9745a0077d1395f42a73186a8679d691'] = 'Vervang dit door onderstaande tekst';
 $_MODULE['<{megthemesettings}prestashop>configure_0101316665d4f82adaa26d86fbbb2d6e'] = 'Kop';
