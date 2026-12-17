@@ -1,8 +1,8 @@
 # MEG Start, Classic edition
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
-Version 1.0.0 · PrestaShop 1.7 and 8 · child theme of Classic
+Version 1.1.0 · PrestaShop 1.7 and 8 · child theme of Classic
 
 A free, general-purpose storefront theme from [megventure.com](https://megventure.com)
 for shops that run PrestaShop 1.7 or 8. It restyles Classic, the theme those
@@ -14,12 +14,33 @@ branch.
 - PrestaShop 1.7 or 8 with the Classic theme present in `themes/classic`.
 - Tested on PrestaShop 1.7.8.11 (PHP 7.4) and 8.2.0 (PHP 8.3).
 
+## The design
+
+One rule runs through every page: ink outlines two pixels wide on everything
+that can be pressed or typed in, and a thick ink line, the shelf line, under
+everything that is for sale.
+
+- Header: logo and a wide search field on the first row, departments on their
+  own row under it, closed by an ink line.
+- Type: Figtree everywhere, large tight headings.
+- Buttons and fields: one height, one radius, no capitals. The main button is
+  filled; every other button is white with an ink outline that fills on hover.
+- Product card: picture on a tinted tile with a shelf line, name and price
+  left-aligned.
+- Product page: large title and price. Quantity and "Add to cart" share one
+  row and one height; a button a module adds beside them takes the full width
+  of the next row. Price alert, sharing and issue report are one row of links.
+- Category page: filters under ink lines, square page numbers; on a phone the
+  products come first.
+- Cart: lines separated by ink rules; the order summary is a tinted card with
+  a large total and a full-width checkout button.
+- Footer: newsletter band in the scheme colour, footer under a shelf line.
+
 ## What it changes
 
 - One stylesheet, `assets/css/megstart.css`, loaded after Classic's. Its first part
   repeats every Classic rule that uses Classic's accent colour with the scheme
-  colour instead; the rest draws the ink header strip, the shelf line under
-  product pictures and the opening band of the home page.
+  colour instead; the rest is the design described above.
 - One font, Figtree (variable, 28 KB, served from the theme folder, SIL Open Font
   License in `assets/fonts/OFL.txt`). No request to a font service.
 - No template is overridden and no JavaScript is added.
@@ -33,6 +54,13 @@ Every other module leaves the home page: the image slider and the banner, and on
 PrestaShop 8 also New products, Best sellers and Specials. Those three can be
 put back in the **Home page** step of the setup wizard, the others under
 **Design > Positions**. No other hook is changed.
+
+Known limit on PrestaShop 1.7 and 8: if the shop is switched to another theme and
+back to MEG Start, PrestaShop takes the theme's modules off the product page
+hooks while the other theme is on and does not put them back. Resetting those
+modules in the Module Manager, or hooking them again under **Design > Positions**
+(`displayProductAdditionalInfo`, `displayProductActions`, `displayFooterProduct`),
+restores them. A first installation is not affected.
 
 ## Modules that come with the theme
 
